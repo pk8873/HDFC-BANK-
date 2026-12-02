@@ -2,7 +2,8 @@ from django.contrib import admin
 from django.urls import path
 from applications import views
 urlpatterns = [
- path("admin/",admin.site.urls), path("",views.home,name="home"),\n path("demo/",views.demo,name="demo"),
+ path("admin/",admin.site.urls), path("",views.home,name="home"),
+ path("demo/",views.demo,name="demo"),
  path("apply/",views.apply,name="apply"),
  path("application/<str:application_id>/",views.status,name="status"),
  path("receipt/<str:application_id>/",views.receipt,name="receipt"),
