@@ -1,12 +1,13 @@
 from django.contrib import admin
 from django.urls import path
+from django.shortcuts import redirect
 from applications import views
+
 urlpatterns = [
- path("admin/",admin.site.urls), path("",views.home,name="home"),
- path("demo/",views.demo,name="demo"),
- path("apply/",views.apply,name="apply"),
- path("application/<str:application_id>/",views.status,name="status"),
- path("receipt/<str:application_id>/",views.receipt,name="receipt"),
- path("payment/create/<str:application_id>/",views.create_payment,name="create_payment"),
- path("payment/verify/",views.verify_payment,name="verify_payment"),
+    path("admin/", admin.site.urls),
+    # One public entry point: candidate demo form is the front page.
+    path("", views.home, name="home"),
+    # Legacy links redirect to the consolidated page.
+    path("demo/", lambda request: redirect("home"), name="demo"),
+    path("apply/", lambda request: redirect("home"), name="apply"),
 ]
