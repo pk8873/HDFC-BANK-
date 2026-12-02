@@ -1,1 +1,44 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}FormSaathi{% endblock %}</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="/static/style.css" rel="stylesheet"></head><body><nav class="navbar navbar-expand-lg navbar-dark"><div class="container"><a class="navbar-brand fw-bold" href="/">FormSaathi</a><a class="btn btn-light btn-sm" href="/apply/">Fill Form</a></div></nav><main class="container py-5">{% if messages %}{% for message in messages %}<div class="alert alert-warning">{{ message }}</div>{% endfor %}{% endif %}{% block content %}{% endblock %}</main><footer class="text-center py-4 small text-muted">Independent form assistance service. Not affiliated with HDFC Bank, any bank, or government department.</footer></body></html>
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <meta name="description" content="FormSaathi is an independent online form assistance service.">
+  <title>{% block title %}FormSaathi | Independent Form Assistance{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{% static 'style.css' %}" rel="stylesheet">
+</head>
+<body>
+  <div class="notice-bar">Independent service · Not affiliated with any bank, employer or government department</div>
+  <nav class="navbar navbar-expand-lg site-nav">
+    <div class="container">
+      <a class="navbar-brand brand-lockup" href="/" aria-label="FormSaathi home">
+        <span class="brand-mark">F</span><span>form<span class="brand-accent">saathi</span><small>INDEPENDENT FORM ASSISTANCE</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <div class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/apply/">How it works</a>
+          <a class="btn btn-nav ms-lg-2" href="/apply/">Start a form <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  {% if messages %}<div class="container pt-3">{% for message in messages %}<div class="alert alert-warning alert-dismissible fade show" role="alert">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>{% endfor %}</div>{% endif %}
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><a class="footer-brand" href="/">FormSaathi</a><p>Independent online form assistance.</p></div>
+      <div class="footer-disclosure">FormSaathi is an independent service. It is not an official recruitment portal and does not represent HDFC Bank or any other employer. We do not submit applications to employers or guarantee jobs, selection or approval. Verify opportunities directly with the relevant organisation.</div>
+      <div class="footer-bottom">© {% now "Y" %} FormSaathi. All rights reserved.</div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
