@@ -55,3 +55,7 @@ def receipt(request,application_id):
     pdf.save(); response=HttpResponse(buf.getvalue(),content_type="application/pdf")
     response["Content-Disposition"]=f'attachment; filename="receipt-{obj.application_id}.pdf"'
     return response
+
+
+def demo(request):
+    return render(request, "demo.html")
