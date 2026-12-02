@@ -1,1 +1,29 @@
-{% extends "base.html" %}{% block title %}Application Form | FormSaathi{% endblock %}{% block content %}<div class="row justify-content-center"><div class="col-lg-8"><div class="card p-4 p-md-5"><h2>Online Form</h2><p class="text-muted">Do not enter passwords, OTPs, UPI PINs, card PINs or banking credentials.</p><div class="alert alert-secondary">Independent service charge: <b>₹{{ fee }}</b></div><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary btn-lg" type="submit">Continue to Payment</button></form></div></div></div>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Start a form | FormSaathi{% endblock %}
+{% block content %}
+<section class="form-page"><div class="container">
+  <div class="form-intro"><a class="back-link" href="/">← Back to home</a><div class="eyebrow mt-4">FORM SUBMISSION</div><h1>Let’s get the details <span>right.</span></h1><p>Enter your contact information below. Review the independent service terms and charge before continuing.</p></div>
+  <div class="form-layout">
+    <div class="form-main-card">
+      <div class="form-card-heading"><div><span class="form-step">STEP 1 OF 2</span><h2>Your information</h2><p>Fields marked with * are required.</p></div><div class="form-card-icon">▤</div></div>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="form-error-summary">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="row g-3">
+          {% for field in form %}
+            <div class="{% if field.name == 'message' or field.name == 'consent' %}col-12{% else %}col-md-6{% endif %}">
+              <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required and field.name != 'consent' %}<span class="required-star"> *</span>{% endif %}</label>
+              {{ field }}
+              {% if field.help_text %}<div class="field-help">{{ field.help_text }}</div>{% endif %}
+              {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+        <div class="form-privacy-note"><span>i</span><p>Do not enter passwords, OTPs, UPI PINs, card PINs or banking credentials. Share only information needed for this independent service.</p></div>
+        <div class="form-submit-row"><div><small>Independent service charge</small><strong>₹{{ fee }}</strong></div><button class="btn btn-primary btn-lg" type="submit">Review & continue <span aria-hidden="true">→</span></button></div>
+      </form>
+    </div>
+    <aside class="form-side-card"><div class="side-card-mark">F</div><h3>Before you submit</h3><ul><li>Check your name and contact details.</li><li>Read the service terms and privacy notice.</li><li>Review the ₹{{ fee }} fee before payment.</li><li>Keep your reference ID for status checks.</li></ul><div class="side-disclaimer">FormSaathi is not an official employer or bank portal. Your information is not submitted to HDFC Bank or any employer through this website.</div></aside>
+  </div>
+</div></section>
+{% endblock %}
