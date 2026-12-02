@@ -7,7 +7,7 @@ from reportlab.pdfgen import canvas
 from .forms import ApplicationForm
 from .models import Application
 FEE_PAISE=50000
-def home(request): return render(request,"home.html")
+def home(request): return render(request,"demo.html")
 def apply(request):
     if request.method=="POST":
         form=ApplicationForm(request.POST)
@@ -58,4 +58,4 @@ def receipt(request,application_id):
 
 
 def demo(request):
-    return render(request, "demo.html")
+    return redirect("home")
