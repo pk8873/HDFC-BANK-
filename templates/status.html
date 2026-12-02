@@ -1,1 +1,13 @@
-{% extends "base.html" %}{% block title %}Application Status{% endblock %}{% block content %}<div class="card p-4 mx-auto" style="max-width:720px"><h2>Form received</h2><p>Your application reference is:</p><code>{{ application.application_id }}</code><hr><p><b>Name:</b> {{ application.full_name }}</p><p><b>Service:</b> {{ application.purpose }}</p><p><b>Amount:</b> ₹500</p><p><b>Payment status:</b> {{ application.get_payment_status_display }}</p>{% if application.payment_status == "PAID" %}<a class="btn btn-success" href="{% url 'receipt' application.application_id %}">Download PDF Receipt</a>{% elif payment_ready %}<form method="post" action="{% url 'create_payment' application.application_id %}">{% csrf_token %}<button class="btn btn-primary">Proceed to secure payment</button></form>{% else %}<div class="alert alert-warning">Payment is not enabled yet. No money has been collected. The site owner must configure gateway test keys.</div>{% endif %}</div>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Submission status | FormSaathi{% endblock %}
+{% block content %}
+<section class="status-page"><div class="container"><div class="status-card">
+  <div class="status-top"><div class="status-icon">✓</div><div><div class="eyebrow">SUBMISSION REFERENCE</div><h1>Your form has been saved.</h1><p>Keep this reference ID to check your submission status.</p></div></div>
+  <div class="reference-box"><span>YOUR REFERENCE ID</span><code>{{ application.application_id }}</code></div>
+  <div class="status-details"><div><span>Applicant</span><b>{{ application.full_name }}</b></div><div><span>Service requested</span><b>{{ application.purpose }}</b></div><div><span>Independent service charge</span><b>₹{{ application.fee_paise|floatformat:0 }}</b></div><div><span>Payment status</span><b class="payment-pending">{{ application.get_payment_status_display }}</b></div></div>
+  {% if application.payment_status == "PAID" %}<div class="status-success">Payment verified. Your receipt is ready.</div><a class="btn btn-primary btn-lg w-100" href="{% url 'receipt' application.application_id %}">Download PDF receipt</a>
+  {% elif payment_ready %}<div class="status-info">Review the charge before proceeding to the payment gateway.</div><form method="post" action="{% url 'create_payment' application.application_id %}">{% csrf_token %}<button class="btn btn-primary btn-lg w-100">Proceed to payment — ₹500</button></form>
+  {% else %}<div class="status-warning">Online payment is not enabled yet. No payment has been collected. The service owner must configure and test the payment gateway before accepting payments.</div>{% endif %}
+  <p class="status-footnote">This is a receipt/status for an independent service only. It is not an employer application acknowledgement or proof of job application.</p>
+</div></div></section>
+{% endblock %}
