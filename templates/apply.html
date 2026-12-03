@@ -1,53 +1,133 @@
 {% extends "base.html" %}
-{% block title %}Candidate profile | FormSaathi{% endblock %}
+{% block title %}Candidate form | FormSaathi{% endblock %}
 {% block content %}
 <section class="form-page">
   <div class="container">
     <div class="form-intro">
-      <div class="eyebrow">CANDIDATE PROFILE · स्वतंत्र सेवा</div>
-      <h1>अपनी जानकारी <span>आसानी से भरें।</span></h1>
-      <p>नीचे दिए गए आसान फॉर्म से FormSaathi पर अपना प्रोफाइल रिकॉर्ड भेजें। हर जरूरी जानकारी के साथ सरल निर्देश दिए गए हैं।</p>
+      <a class="back-link" href="{% url 'home' %}">← Back to home</a>
+      <div class="eyebrow mt-3">CANDIDATE PROFILE · उम्मीदवार की जानकारी</div>
+      <h1>Let’s get started<span>.</span></h1>
+      <p>यह फॉर्म धीरे-धीरे भरें। जहाँ * है, वह जानकारी जरूरी है। फोटो और Resume देना आपकी इच्छा पर है। किसी भी जगह OTP, PIN या बैंक की गोपनीय जानकारी न लिखें।</p>
+      <div class="form-progress" aria-label="One-page form"><span></span><span></span><span></span><b>एक आसान फॉर्म · ONE SIMPLE FORM</b></div>
     </div>
     <div class="form-layout">
       <div class="form-main-card" id="candidateForm">
         <div class="form-card-heading">
-          <div><span class="form-step">एक आसान फॉर्म · ONE SIMPLE FORM</span><h2>आपकी जानकारी / Your details</h2><p>* लगे हुए फील्ड भरना जरूरी है। फोटो और Resume वैकल्पिक हैं।</p></div>
-          <div class="form-card-icon">▤</div>
+          <div><span class="form-step">01 / PERSONAL DETAILS</span><h2>आपकी जानकारी / Your details</h2><p>कृपया साफ और सही जानकारी भरें।</p></div>
+          <div class="form-card-icon" aria-hidden="true">01</div>
         </div>
-        <form method="post" enctype="multipart/form-data">
+        <form method="post" enctype="multipart/form-data" novalidate>
           {% csrf_token %}
-          {% if form.non_field_errors %}<div class="form-error-summary">{{ form.non_field_errors }}</div>{% endif %}
+          {% if form.non_field_errors %}<div class="form-error-summary" role="alert">{{ form.non_field_errors }}</div>{% endif %}
           <div class="row g-3">
-            {% for field in form %}
-              <div class="{% if field.name == 'message' or field.name == 'consent' or field.name == 'candidate_photo' or field.name == 'resume' %}col-12{% else %}col-md-6{% endif %}">
-                {% if field.name == 'consent' %}
-                  <div class="form-check consent-row">{{ field }}<label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label></div>
-                {% else %}
-                  <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-star"> *</span>{% endif %}</label>
-                  {{ field }}
-                {% endif %}
-                {% if field.help_text %}<div class="field-help">{{ field.help_text }}</div>{% endif %}
-                {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
-              </div>
-            {% endfor %}
+            <div class="col-12">
+              <label class="form-label" for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }} <span class="required-star">*</span></label>
+              {{ form.full_name }}
+              <div class="field-help">अपना पूरा नाम लिखें। उदाहरण: Rahul Kumar</div>
+              {% for error in form.full_name.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="{{ form.phone.id_for_label }}">{{ form.phone.label }} <span class="required-star">*</span></label>
+              {{ form.phone }}
+              <div class="field-help">10 अंकों का मोबाइल नंबर। उदाहरण: 9876543210</div>
+              {% for error in form.phone.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="{{ form.email.id_for_label }}">{{ form.email.label }} <span class="required-star">*</span></label>
+              {{ form.email }}
+              <div class="field-help">उदाहरण: name@example.com</div>
+              {% for error in form.email.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="{{ form.purpose.id_for_label }}">{{ form.purpose.label }} <span class="required-star">*</span></label>
+              {{ form.purpose }}
+              <div class="field-help">नीचे दिए विकल्पों में से अपनी जरूरत चुनें।</div>
+              {% for error in form.purpose.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="{{ form.message.id_for_label }}">{{ form.message.label }}</label>
+              {{ form.message }}
+              <div class="field-help">यह वैकल्पिक है। केवल सामान्य जानकारी लिखें; कोई गोपनीय नंबर नहीं।</div>
+              {% for error in form.message.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+            </div>
           </div>
-          <div class="form-privacy-note" id="privacyNote"><span>i</span><p>अपना पासवर्ड, OTP, UPI PIN, ATM PIN, Aadhaar/PAN नंबर या बैंक खाते की जानकारी कभी न दें। केवल जरूरी जानकारी भरें।</p></div>
-          <div class="form-submit-row"><div><small>कोई आवेदन शुल्क नहीं</small><strong>₹0</strong></div><button class="btn btn-primary btn-lg" type="submit">प्रोफाइल जमा करें / Submit <span aria-hidden="true">→</span></button></div>
+          <div class="upload-section">
+            <div class="upload-heading"><span class="form-step">02 / OPTIONAL DOCUMENTS</span><h3>फोटो और Resume / Photo &amp; Resume</h3><p>यदि आपके पास अभी फाइल नहीं है, तो इसे खाली छोड़ सकते हैं।</p></div>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="{{ form.candidate_photo.id_for_label }}">{{ form.candidate_photo.label }}</label>
+                {{ form.candidate_photo }}
+                <div class="field-help">JPG या PNG · अधिकतम 2 MB · यह फोटो आपकी PDF Receipt में भी दिखाई देगी।</div>
+                <div class="photo-preview-wrap" id="photoPreviewWrap" hidden><img id="photoPreview" alt="Selected candidate photo preview"><span>Selected photo preview</span></div>
+                {% for error in form.candidate_photo.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="{{ form.resume.id_for_label }}">{{ form.resume.label }}</label>
+                {{ form.resume }}
+                <div class="field-help">केवल PDF · अधिकतम 5 MB</div>
+                <div class="file-selected" id="resumeSelected" hidden></div>
+                {% for error in form.resume.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+              </div>
+            </div>
+          </div>
+          <div class="form-privacy-note" id="privacyNote"><span>i</span><p><strong>आपकी सुरक्षा जरूरी है:</strong> अपना पासवर्ड, OTP, UPI PIN, ATM PIN, Aadhaar/PAN नंबर, कार्ड नंबर या बैंक खाते की जानकारी कभी न दें।</p></div>
+          <div class="consent-panel">
+            {{ form.consent }}
+            <label for="{{ form.consent.id_for_label }}">{{ form.consent.label }} <span class="required-star">*</span></label>
+            {% for error in form.consent.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="form-submit-row">
+            <div><small>इस फॉर्म पर कोई शुल्क नहीं</small><strong>₹0 · Free</strong></div>
+            <button class="btn btn-primary btn-lg" type="submit">Submit details <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="submit-hint">Submit करने के बाद अगली स्क्रीन पर आपका Reference ID और PDF Receipt डाउनलोड करने का विकल्प मिलेगा।</p>
         </form>
       </div>
       <aside class="form-side-card">
-        <div class="side-card-mark">F</div>
-        <h3>फॉर्म भरने में मदद</h3>
-        <ul>
-          <li>अपना पूरा नाम और सही मोबाइल नंबर लिखें।</li>
-          <li>ईमेल पता ध्यान से जाँचें।</li>
-          <li>फोटो JPG/PNG में, 2 MB तक अपलोड करें।</li>
-          <li>Resume PDF में, 5 MB तक अपलोड कर सकते हैं।</li>
-          <li>जमा करने के बाद Reference ID और PDF Receipt मिलेगी।</li>
-        </ul>
-        <div class="side-disclaimer">FormSaathi स्वतंत्र सहायता सेवा है। यह HDFC Bank या किसी अन्य नियोक्ता की आधिकारिक वेबसाइट नहीं है। इस फॉर्म से किसी बैंक/कंपनी में नौकरी का आवेदन जमा नहीं होता।</div>
+        <div class="side-card-head"><span class="side-card-mark">F</span><span class="side-tag">HELP GUIDE</span></div>
+        <h3>फॉर्म कैसे भरें?</h3>
+        <ol class="help-steps">
+          <li><b>नाम</b><span>अपना पूरा नाम लिखें।</span></li>
+          <li><b>मोबाइल</b><span>10 अंकों का सही नंबर लिखें।</span></li>
+          <li><b>ईमेल</b><span>ईमेल नहीं है तो पहले एक वैध ईमेल बनाएँ।</span></li>
+          <li><b>फोटो / Resume</b><span>दोनों वैकल्पिक हैं। बाद में भी तैयार कर सकते हैं।</span></li>
+          <li><b>Receipt</b><span>Submit के बाद PDF डाउनलोड करके सुरक्षित रखें।</span></li>
+        </ol>
+        <div class="side-callout"><b>कोई Payment नहीं</b><span>हम इस फॉर्म पर पैसे, QR भुगतान या भर्ती शुल्क नहीं लेते।</span></div>
+        <div class="side-disclaimer">FormSaathi स्वतंत्र सेवा है। यह HDFC Bank या किसी अन्य नियोक्ता की आधिकारिक वेबसाइट नहीं है। इस फॉर्म से किसी बैंक/कंपनी में नौकरी का आवेदन जमा नहीं होता।</div>
       </aside>
     </div>
   </div>
 </section>
+{% endblock %}
+{% block extra_js %}
+<script>
+(function () {
+  const photoInput = document.getElementById("id_candidate_photo");
+  const photoWrap = document.getElementById("photoPreviewWrap");
+  const photoPreview = document.getElementById("photoPreview");
+  const resumeInput = document.getElementById("id_resume");
+  const resumeSelected = document.getElementById("resumeSelected");
+
+  if (photoInput) {
+    photoInput.addEventListener("change", function () {
+      const file = this.files && this.files[0];
+      if (!file) { photoWrap.hidden = true; photoPreview.removeAttribute("src"); return; }
+      if (!["image/jpeg", "image/png"].includes(file.type) || file.size > 2 * 1024 * 1024) {
+        photoWrap.hidden = true;
+        return;
+      }
+      photoPreview.src = URL.createObjectURL(file);
+      photoWrap.hidden = false;
+    });
+  }
+  if (resumeInput) {
+    resumeInput.addEventListener("change", function () {
+      const file = this.files && this.files[0];
+      resumeSelected.hidden = !file;
+      resumeSelected.textContent = file ? "Selected: " + file.name : "";
+    });
+  }
+})();
+</script>
 {% endblock %}
