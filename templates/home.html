@@ -1,74 +1,46 @@
 {% extends "base.html" %}
-{% block title %}FormSaathi | Aasaan Form, Clear Process{% endblock %}
+{% block title %}FormSaathi | Independent Career Profile Support{% endblock %}
 {% block content %}
-<section class="hero-section">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <div class="eyebrow"><span class="eyebrow-dot"></span> AASAAN · CLEAR · INDEPENDENT</div>
-      <h1>Form bharna ab<br><span>aur bhi aasaan.</span></h1>
-      <p class="hero-lead">Apni basic details ek simple form mein bharein. Photo ya Resume optional hai. Submit karne ke baad apni PDF receipt download karke save kar sakte hain.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="{% url 'apply' %}">Abhi form bharein <span aria-hidden="true">→</span></a>
-        <a class="text-link" href="#kaise-kaam-karta-hai">Process dekhein</a>
-      </div>
-      <div class="hero-note"><span class="note-icon">i</span> Yeh independent support service hai, kisi bank ya company ki official job website nahi.</div>
-      <div class="hero-mini-points"><span><b>✓</b> Simple form</span><span><b>✓</b> No payment</span><span><b>✓</b> PDF receipt</span></div>
-    </div>
-    <div class="hero-visual" aria-label="Form aur PDF receipt ka illustration">
-      <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
-      <div class="form-preview">
-        <div class="preview-top"><span class="preview-icon">F</span><div><b>Candidate Details</b><small>FORMSAATHI · AAPKI JAANKARI</small></div><span class="preview-menu">•••</span></div>
-        <div class="preview-label">Personal details / Vyaktigat jaankari</div>
-        <div class="preview-field"><span>Poora naam</span><b>••••••••••</b></div>
-        <div class="preview-field"><span>Mobile number</span><b>••••••••••</b></div>
-        <div class="preview-field"><span>Email address</span><b>••••••••••</b></div>
-        <div class="preview-status"><span class="status-check">✓</span><span><b>PDF Receipt Ready</b><small>Submit ke baad download karein</small></span></div>
-      </div>
-      <div class="floating-chip chip-top"><span>✓</span> Step-by-step form</div>
-      <div class="floating-chip chip-bottom"><span>PDF</span> Photo ke saath receipt</div>
-    </div>
+<section class="hero-section"><div class="container hero-grid">
+  <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> INDEPENDENT CAREER SUPPORT</div>
+    <h1>Apna career profile<br><span>aasani se taiyar karein.</span></h1>
+    <p class="hero-lead">Education, skills, experience aur preferred location ki details ek jagah record karein. Resume review aur general career guidance ke liye simple Hinglish process.</p>
+    <div class="hero-actions"><a class="btn btn-primary btn-lg" href="{% url 'apply' %}">Career profile shuru karein <span aria-hidden="true">→</span></a><a class="text-link" href="#services">Services dekhein</a></div>
+    <div class="hero-note"><span class="note-icon">i</span> Yeh independent service hai—HDFC Bank ya kisi employer ki official recruitment website nahi.</div>
+    <div class="hero-mini-points"><span><b>✓</b> Hinglish form</span><span><b>✓</b> Photo/Resume optional</span><span><b>✓</b> PDF receipt</span></div>
   </div>
-</section>
-<section class="trust-strip">
-  <div class="container trust-grid">
-    <div><b>01</b><span>Simple Hinglish guidance</span></div>
-    <div><b>02</b><span>Koi payment nahi</span></div>
-    <div><b>03</b><span>Downloadable PDF receipt</span></div>
+  <div class="hero-visual" aria-label="Career profile and receipt illustration"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+    <div class="form-preview"><div class="preview-top"><span class="preview-icon">F</span><div><b>Career Profile</b><small>FORMSAATHI · INDEPENDENT</small></div><span class="preview-menu">•••</span></div>
+      <div class="preview-label">Candidate details / Profile jaankari</div><div class="preview-field"><span>Qualification</span><b>••••••••</b></div><div class="preview-field"><span>Skills</span><b>••••••••</b></div><div class="preview-field"><span>Preferred location</span><b>••••••••</b></div>
+      <div class="preview-status"><span class="status-check">✓</span><span><b>PDF Receipt Ready</b><small>Form submit hone ke baad</small></span></div>
+    </div><div class="floating-chip chip-top"><span>✓</span> Clear candidate profile</div><div class="floating-chip chip-bottom"><span>PDF</span> Downloadable receipt</div>
   </div>
-</section>
-<section class="section-block" id="kaise-kaam-karta-hai">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">SIMPLE PROCESS</div>
-      <h2>Bas 3 simple steps.<br><span>Har step aasani se samjhein.</span></h2>
-      <p>Aaram se form bharein. Submit karne se pehle apni details check kar lein.</p>
-    </div>
-    <div class="steps-grid">
-      <article class="step-card"><div class="step-number">01</div><div class="step-icon">01</div><h3>Apni details bharein</h3><p>Naam, mobile, email aur service select karein. Photo aur Resume dena optional hai.</p></article>
-      <article class="step-card"><div class="step-number">02</div><div class="step-icon">02</div><h3>Details check karke submit karein</h3><p>Submit se pehle ek baar sab details dekh lein. Is website par koi payment ya QR code nahi hai.</p></article>
-      <article class="step-card"><div class="step-number">03</div><div class="step-icon">03</div><h3>PDF receipt download karein</h3><p>Submit hone par unique Reference ID milegi. Photo upload ki hai to receipt mein photo bhi aayegi.</p></article>
-    </div>
+</div></section>
+<section class="trust-strip"><div class="container trust-grid"><div><b>01</b><span>Simple Hinglish guidance</span></div><div><b>02</b><span>No employer recruitment fee</span></div><div><b>03</b><span>Reference ID + PDF receipt</span></div></div></section>
+<section class="section-block" id="services"><div class="container">
+  <div class="section-heading"><div class="eyebrow">OUR INDEPENDENT SERVICES</div><h2>Career preparation ke liye<br><span>simple support.</span></h2><p>Yeh services profile preparation tak limited hain. Kisi employer ki taraf se vacancy, interview ya selection ka promise nahi.</p></div>
+  <div class="steps-grid">
+    <article class="step-card"><div class="step-icon">01</div><h3>Career profile record</h3><p>Education, skills, experience aur preferred role/location ki details ek jagah organize karein.</p></article>
+    <article class="step-card"><div class="step-icon">02</div><h3>Resume review support</h3><p>Apna PDF resume optional upload karein. Review ka matlab employer ko application bhejna nahi hai.</p></article>
+    <article class="step-card"><div class="step-icon">03</div><h3>General career guidance</h3><p>Apni career-related query share karein. Guidance vacancy ya job placement ki guarantee nahi hai.</p></article>
   </div>
-</section>
-<section class="feature-band">
-  <div class="container feature-grid">
-    <div><div class="feature-icon">01</div><h3>Aasaan form</h3><p>Har field ke neeche example aur simple instructions.</p></div>
-    <div><div class="feature-icon">02</div><h3>Photo auto-fit</h3><p>Photo ko fixed passport-style size mein adjust kiya jayega.</p></div>
-    <div><div class="feature-icon">03</div><h3>PDF record</h3><p>Apni submission details aur photo ke saath receipt save karein.</p></div>
+</div></section>
+<section class="feature-band"><div class="container feature-grid">
+  <div><div class="feature-icon">01</div><h3>Education & experience</h3><p>Qualification, course, passing year aur experience range add karein.</p></div>
+  <div><div class="feature-icon">02</div><h3>Role preferences</h3><p>Preferred role, location aur skills share karein—yeh sirf aapki preference hai.</p></div>
+  <div><div class="feature-icon">03</div><h3>Detailed PDF receipt</h3><p>Reference ID aur submitted profile details ke saath PDF record download karein.</p></div>
+</div></section>
+<section class="section-block" id="kaise-kaam-karta-hai"><div class="container">
+  <div class="section-heading"><div class="eyebrow">PROCESS</div><h2>3 simple steps.<br><span>Clear aur easy.</span></h2></div>
+  <div class="steps-grid">
+    <article class="step-card"><div class="step-number">01</div><div class="step-icon">1</div><h3>Profile details bharein</h3><p>Contact, education, experience, skills aur preferences ki sahi details dein.</p></article>
+    <article class="step-card"><div class="step-number">02</div><div class="step-icon">2</div><h3>Review karke submit karein</h3><p>Submit se pehle details check karein. Photo/Resume optional hain.</p></article>
+    <article class="step-card"><div class="step-number">03</div><div class="step-icon">3</div><h3>Receipt download karein</h3><p>Unique reference ID aur PDF receipt ko apne paas save rakhein.</p></article>
   </div>
-</section>
-<section class="cta-section">
-  <div class="container cta-inner">
-    <div><div class="eyebrow">SHURU KAREIN</div><h2>Ready hain? Form yahin se bharein.</h2><p>Photo aur Resume optional hain. Form submit karne ke liye koi payment nahi.</p></div>
-    <a class="btn btn-light btn-lg" href="{% url 'apply' %}">Candidate form kholen <span aria-hidden="true">→</span></a>
-  </div>
-</section>
-<section class="disclosure-section" id="zaroori-jaankari">
-  <div class="container">
-    <div class="disclosure-card">
-      <div class="disclosure-symbol">!</div>
-      <div><h3>Form bharne se pehle yeh zaroor padhein</h3><p>FormSaathi ek independent form support service hai. Yeh HDFC Bank, kisi doosre bank, employer ya government department se juda hua nahi hai. Is form se kisi company/bank mein job application submit nahi hoti. Hum job, selection ya approval ki guarantee nahi dete. Genuine vacancy ke liye employer ki official careers website par hi apply karein. Yahan password, OTP, UPI PIN, ATM PIN, Aadhaar/PAN number ya bank details kabhi share na karein.</p></div>
-    </div>
-  </div>
-</section>
+</div></section>
+<section class="cta-section"><div class="container cta-inner"><div><div class="eyebrow">GET STARTED</div><h2>Apna profile record banayein.</h2><p>Submit karne se employer ko job application nahi bheji jaati.</p></div><a class="btn btn-light btn-lg" href="{% url 'apply' %}">Form kholen <span aria-hidden="true">→</span></a></div></section>
+<section class="disclosure-section" id="zaroori-jaankari"><div class="container"><div class="disclosure-card"><div class="disclosure-symbol">!</div><div>
+  <h3>Important recruitment safety notice</h3>
+  <p>FormSaathi ek independent career-support service hai. Yeh HDFC Bank, kisi doosre bank, employer ya government department se affiliated nahi hai. Is form se kisi employer ko job application submit nahi hoti. HDFC Bank apni recruitment/hiring process ke kisi bhi stage par candidates se fee nahi leta. ₹500 ya kisi bhi amount ke badle job, interview, selection ya offer ka promise karne wale vyakti se savdhan rahein. Genuine vacancies ke liye <a href="https://www.hdfc.bank.in/careers" target="_blank" rel="noopener noreferrer">HDFC Bank ki official careers website</a> par hi verify/apply karein. OTP, password, UPI PIN, ATM PIN, Aadhaar/PAN number ya bank details kabhi share na karein.</p>
+</div></div></div></section>
 {% endblock %}
