@@ -254,3 +254,19 @@ textarea.form-control { min-height:105px; resize:vertical; }
   .hero-mini-points { gap:10px 14px; }
   .photo-preview-wrap { align-items:center; }
 }
+
+
+/* Candidate profile expansion */
+.candidate-profile-section { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.form-side-card .side-callout { margin-top: 15px; }
+.status-details { gap: 18px 16px; }
+.status-details > div { min-width: 0; padding: 10px 11px; border: 1px solid #e8eef1; border-radius: 8px; background: #fbfcfd; }
+.status-details b { overflow-wrap: anywhere; line-height: 1.55; }
+.status-footnote { padding: 14px; border: 1px solid #eadfc8; border-radius: 8px; background: #fffaf0; }
+.receipt-download { display: flex; justify-content: center; align-items: center; gap: 9px; }
+@media (max-width: 767px) {
+  .status-details { grid-template-columns: 1fr 1fr; gap: 10px; }
+}
+@media (max-width: 420px) {
+  .status-details { grid-template-columns: 1fr; }
+}
