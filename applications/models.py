@@ -9,17 +9,33 @@ class Application(models.Model):
         ("CAREER_GUIDANCE", "Career guidance lena / Career guidance"),
     ]
     QUALIFICATION_CHOICES = [
-        ("12TH", "12th pass"),
-        ("DIPLOMA", "Diploma"),
-        ("GRADUATE", "Graduate"),
-        ("POSTGRADUATE", "Postgraduate"),
-        ("OTHER", "Other"),
+        ("12TH", "12th pass"), ("DIPLOMA", "Diploma"), ("GRADUATE", "Graduate"),
+        ("POSTGRADUATE", "Postgraduate"), ("OTHER", "Other"),
     ]
     EXPERIENCE_CHOICES = [
-        ("FRESHER", "Fresher / No experience"),
-        ("UNDER_1", "1 saal se kam"),
-        ("1_TO_3", "1–3 saal"),
-        ("3_PLUS", "3+ saal"),
+        ("FRESHER", "Fresher / No experience"), ("UNDER_1", "1 saal se kam"),
+        ("1_TO_3", "1–3 saal"), ("3_PLUS", "3+ saal"),
+    ]
+    BANKING_ROLE_CHOICES = [
+        ("CUSTOMER_SERVICE", "Customer Service / Branch Helpdesk"),
+        ("RELATIONSHIP", "Relationship Officer / Relationship Manager"),
+        ("BRANCH_OPS", "Branch Operations"),
+        ("CASH_TELLER", "Cashier / Teller (role preference only)"),
+        ("SALES", "Banking Sales / Business Development"),
+        ("LOAN", "Loan / Credit Processing Support"),
+        ("BACK_OFFICE", "Back Office / Data Operations"),
+        ("DIGITAL", "Digital Banking Support"),
+        ("OTHER", "Other banking role"),
+    ]
+    BANKING_AREA_CHOICES = [
+        ("RETAIL", "Retail Banking"), ("BRANCH", "Branch Banking"),
+        ("CUSTOMER", "Customer Service"), ("LOANS", "Loans / Credit"),
+        ("OPERATIONS", "Banking Operations"), ("DIGITAL", "Digital Banking"),
+        ("SALES", "Banking Sales"), ("UNSURE", "Abhi decide nahi kiya"),
+    ]
+    EXPOSURE_CHOICES = [
+        ("NONE", "No prior banking experience"), ("BASIC", "Basic exposure / training"),
+        ("WORK", "Previous banking / finance work experience"),
     ]
 
     application_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
@@ -33,6 +49,12 @@ class Application(models.Model):
     preferred_role = models.CharField(max_length=120, blank=True)
     preferred_location = models.CharField(max_length=120, blank=True)
     skills = models.TextField(blank=True)
+    banking_role = models.CharField(max_length=30, choices=BANKING_ROLE_CHOICES, blank=True)
+    banking_area = models.CharField(max_length=20, choices=BANKING_AREA_CHOICES, blank=True)
+    banking_exposure = models.CharField(max_length=20, choices=EXPOSURE_CHOICES, blank=True)
+    customer_service_experience = models.CharField(max_length=20, choices=EXPERIENCE_CHOICES, blank=True)
+    computer_skills = models.TextField(blank=True)
+    languages_known = models.CharField(max_length=180, blank=True)
     purpose = models.CharField(max_length=160, choices=SERVICE_CHOICES)
     message = models.TextField(blank=True)
     candidate_photo = models.ImageField(upload_to="candidate_photos/", blank=True, null=True)
