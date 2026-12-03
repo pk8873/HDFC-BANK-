@@ -1,4 +1,6 @@
 from django import forms
+from PIL import Image, UnidentifiedImageError
+
 from .models import Application
 
 
@@ -22,22 +24,39 @@ class ApplicationForm(forms.ModelForm):
             "resume": "Resume / CV (optional)",
         }
         help_texts = {
-            "full_name": "अपना नाम वैसा ही लिखें जैसा आपसे संपर्क करते समय इस्तेमाल करना चाहते हैं।",
-            "email": "A valid email address is needed for any follow-up.",
+            "full_name": "अपना पूरा नाम लिखें। उदाहरण: Rahul Kumar",
+            "email": "अपना चालू ईमेल पता लिखें। उदाहरण: name@example.com",
             "phone": "भारत का 10 अंकों का मोबाइल नंबर लिखें।",
             "purpose": "यह FormSaathi की स्वतंत्र सेवा का अनुरोध है, किसी बैंक में नौकरी का आवेदन नहीं।",
-            "message": "पासवर्ड, OTP, PIN, Aadhaar या बैंक की गोपनीय जानकारी न लिखें।",
-            "candidate_photo": "JPG या PNG, अधिकतम 2 MB. यह फोटो आपकी FormSaathi PDF receipt में दिखेगी।",
+            "message": "यह वैकल्पिक है। पासवर्ड, OTP, PIN, Aadhaar या बैंक की गोपनीय जानकारी न लिखें।",
+            "candidate_photo": "JPG या PNG, अधिकतम 2 MB. अपलोड की गई फोटो PDF receipt में दिखाई देगी।",
             "resume": "केवल PDF, अधिकतम 5 MB.",
         }
         widgets = {
-            "full_name": forms.TextInput(attrs={"class": "form-control", "placeholder": "उदाहरण: Rahul Kumar", "autocomplete": "name"}),
-            "email": forms.EmailInput(attrs={"class": "form-control", "placeholder": "name@example.com", "autocomplete": "email"}),
-            "phone": forms.TextInput(attrs={"class": "form-control", "placeholder": "10 अंकों का मोबाइल नंबर", "autocomplete": "tel", "inputmode": "numeric", "maxlength": "10"}),
+            "full_name": forms.TextInput(attrs={
+                "class": "form-control", "placeholder": "उदाहरण: Rahul Kumar",
+                "autocomplete": "name", "autocapitalize": "words",
+            }),
+            "email": forms.EmailInput(attrs={
+                "class": "form-control", "placeholder": "name@example.com",
+                "autocomplete": "email", "inputmode": "email",
+            }),
+            "phone": forms.TextInput(attrs={
+                "class": "form-control", "placeholder": "10 अंकों का मोबाइल नंबर",
+                "autocomplete": "tel", "inputmode": "numeric", "maxlength": "10",
+                "pattern": "[0-9]{10}",
+            }),
             "purpose": forms.Select(attrs={"class": "form-select"}),
-            "message": forms.Textarea(attrs={"class": "form-control", "rows": 4, "placeholder": "यहाँ केवल जरूरी जानकारी लिखें (वैकल्पिक)"}),
-            "candidate_photo": forms.ClearableFileInput(attrs={"class": "form-control", "accept": "image/jpeg,image/png"}),
-            "resume": forms.ClearableFileInput(attrs={"class": "form-control", "accept": "application/pdf,.pdf"}),
+            "message": forms.Textarea(attrs={
+                "class": "form-control", "rows": 4,
+                "placeholder": "यहाँ केवल जरूरी जानकारी लिखें (वैकल्पिक)",
+            }),
+            "candidate_photo": forms.ClearableFileInput(attrs={
+                "class": "form-control", "accept": "image/jpeg,image/png",
+            }),
+            "resume": forms.ClearableFileInput(attrs={
+                "class": "form-control", "accept": "application/pdf,.pdf",
+            }),
         }
 
     def clean_phone(self):
@@ -48,11 +67,21 @@ class ApplicationForm(forms.ModelForm):
 
     def clean_candidate_photo(self):
         photo = self.cleaned_data.get("candidate_photo")
-        if photo:
-            if photo.size > 2 * 1024 * 1024:
-                raise forms.ValidationError("फोटो का आकार 2 MB से कम होना चाहिए।")
-            if photo.content_type not in ("image/jpeg", "image/png"):
-                raise forms.ValidationError("कृपया JPG या PNG फोटो अपलोड करें।")
+        if not photo:
+            return photo
+        if photo.size > 2 * 1024 * 1024:
+            raise forms.ValidationError("फोटो का आकार 2 MB से कम होना चाहिए।")
+        if photo.content_type not in ("image/jpeg", "image/png"):
+            raise forms.ValidationError("कृपया JPG या PNG फोटो अपलोड करें।")
+        try:
+            image = Image.open(photo)
+            if image.format not in ("JPEG", "PNG"):
+                raise forms.ValidationError("कृपया असली JPG या PNG इमेज अपलोड करें।")
+            image.verify()
+        except (UnidentifiedImageError, OSError, ValueError):
+            raise forms.ValidationError("यह फोटो फाइल खुल नहीं रही है। कृपया दूसरी JPG/PNG फोटो चुनें।")
+        finally:
+            photo.seek(0)
         return photo
 
     def clean_resume(self):
