@@ -10,7 +10,7 @@ from .models import Application
 
 class ApplicationForm(forms.ModelForm):
     consent = forms.BooleanField(
-        label="Main samajhta/samajhti hoon ki FormSaathi independent service hai, kisi employer ka official job form nahi.",
+        label="Main samajhta/samajhti hoon ki FormSaathi independent career-support service hai, kisi bank/employer ka official job form nahi.",
         required=True,
         widget=forms.CheckboxInput(attrs={"class": "form-check-input"}),
     )
@@ -19,8 +19,10 @@ class ApplicationForm(forms.ModelForm):
         model = Application
         fields = [
             "full_name", "email", "phone", "qualification", "specialization",
-            "graduation_year", "experience", "preferred_role", "preferred_location",
-            "skills", "purpose", "message", "candidate_photo", "resume",
+            "graduation_year", "experience", "banking_role", "banking_area",
+            "banking_exposure", "customer_service_experience", "computer_skills",
+            "languages_known", "preferred_location", "skills", "purpose",
+            "message", "candidate_photo", "resume",
         ]
         labels = {
             "full_name": "Poora naam / Full name",
@@ -29,13 +31,18 @@ class ApplicationForm(forms.ModelForm):
             "qualification": "Highest qualification",
             "specialization": "Course / Stream / Specialization",
             "graduation_year": "Passing year (optional)",
-            "experience": "Work experience",
-            "preferred_role": "Kis type ka role pasand hai? (optional)",
-            "preferred_location": "Preferred job location (optional)",
-            "skills": "Aapki skills (optional)",
-            "purpose": "Aapko kis service ki zaroorat hai?",
-            "message": "Extra information (optional)",
-            "candidate_photo": "Candidate photo (optional)",
+            "experience": "Total work experience",
+            "banking_role": "Preferred banking role",
+            "banking_area": "Banking sector mein interest area",
+            "banking_exposure": "Banking / finance ka previous exposure",
+            "customer_service_experience": "Customer service experience",
+            "computer_skills": "Computer / digital skills",
+            "languages_known": "Languages you can communicate in",
+            "preferred_location": "Preferred work location",
+            "skills": "Other relevant skills (optional)",
+            "purpose": "FormSaathi se kaunsi support service chahiye?",
+            "message": "Additional career information (optional)",
+            "candidate_photo": "Profile photo (optional)",
             "resume": "Resume / CV (optional)",
         }
         widgets = {
@@ -43,14 +50,19 @@ class ApplicationForm(forms.ModelForm):
             "email": forms.EmailInput(attrs={"class": "form-control", "placeholder": "name@example.com", "autocomplete": "email", "inputmode": "email"}),
             "phone": forms.TextInput(attrs={"class": "form-control", "placeholder": "10 digit mobile number", "autocomplete": "tel", "inputmode": "numeric", "maxlength": "10", "pattern": "[0-9]{10}"}),
             "qualification": forms.Select(attrs={"class": "form-select"}, choices=[("", "Qualification select karein")] + list(Application.QUALIFICATION_CHOICES)),
-            "specialization": forms.TextInput(attrs={"class": "form-control", "placeholder": "Example: B.Com, BCA, MBA, Computer Science"}),
+            "specialization": forms.TextInput(attrs={"class": "form-control", "placeholder": "Example: B.Com, BCA, MBA, Finance"}),
             "graduation_year": forms.TextInput(attrs={"class": "form-control", "placeholder": "Example: 2026", "inputmode": "numeric", "maxlength": "4"}),
             "experience": forms.Select(attrs={"class": "form-select"}, choices=[("", "Experience select karein")] + list(Application.EXPERIENCE_CHOICES)),
-            "preferred_role": forms.TextInput(attrs={"class": "form-control", "placeholder": "Example: Customer Service, Sales, Operations"}),
-            "preferred_location": forms.TextInput(attrs={"class": "form-control", "placeholder": "Example: Patna, Muzaffarpur, Delhi"}),
-            "skills": forms.Textarea(attrs={"class": "form-control", "rows": 3, "placeholder": "Example: MS Excel, communication, customer handling"}),
+            "banking_role": forms.Select(attrs={"class": "form-select"}, choices=[("", "Banking role choose karein")] + list(Application.BANKING_ROLE_CHOICES)),
+            "banking_area": forms.Select(attrs={"class": "form-select"}, choices=[("", "Interest area choose karein")] + list(Application.BANKING_AREA_CHOICES)),
+            "banking_exposure": forms.Select(attrs={"class": "form-select"}, choices=[("", "Select karein")] + list(Application.EXPOSURE_CHOICES)),
+            "customer_service_experience": forms.Select(attrs={"class": "form-select"}, choices=[("", "Select karein")] + list(Application.EXPERIENCE_CHOICES)),
+            "computer_skills": forms.Textarea(attrs={"class": "form-control", "rows": 2, "placeholder": "Example: MS Excel, Word, email, online forms, basic computer"}),
+            "languages_known": forms.TextInput(attrs={"class": "form-control", "placeholder": "Example: Hindi, English, Maithili"}),
+            "preferred_location": forms.TextInput(attrs={"class": "form-control", "placeholder": "Example: Patna, Muzaffarpur, Vaishali"}),
+            "skills": forms.Textarea(attrs={"class": "form-control", "rows": 2, "placeholder": "Example: communication, teamwork, problem solving"}),
             "purpose": forms.Select(attrs={"class": "form-select"}),
-            "message": forms.Textarea(attrs={"class": "form-control", "rows": 3, "placeholder": "Yahan sirf zaroori information likhein (optional)"}),
+            "message": forms.Textarea(attrs={"class": "form-control", "rows": 3, "placeholder": "Career goals ya relevant details (optional)"}),
             "candidate_photo": forms.ClearableFileInput(attrs={"class": "form-control", "accept": "image/jpeg,image/png"}),
             "resume": forms.ClearableFileInput(attrs={"class": "form-control", "accept": "application/pdf,.pdf"}),
         }
