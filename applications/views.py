@@ -1,4 +1,5 @@
 import io
+import html
 from django.http import HttpResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from reportlab.lib import colors
@@ -57,8 +58,8 @@ def receipt(request, application_id):
 
     profile = Paragraph(
         "<b>%s</b><br/>%s<br/>%s" % (
-            application.full_name.replace("&", "&amp;"),
-            application.email.replace("&", "&amp;"),
+            html.escape(application.full_name),
+            html.escape(application.email),
             application.phone,
         ),
         styles["BodyText"],
