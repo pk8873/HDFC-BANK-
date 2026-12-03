@@ -1,4 +1,5 @@
 from io import BytesIO
+from datetime import date
 
 from django import forms
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -16,41 +17,42 @@ class ApplicationForm(forms.ModelForm):
 
     class Meta:
         model = Application
-        fields = ["full_name", "email", "phone", "purpose", "message", "candidate_photo", "resume"]
+        fields = [
+            "full_name", "email", "phone", "qualification", "specialization",
+            "graduation_year", "experience", "preferred_role", "preferred_location",
+            "skills", "purpose", "message", "candidate_photo", "resume",
+        ]
         labels = {
             "full_name": "Poora naam / Full name",
             "email": "Email address",
             "phone": "Mobile number",
+            "qualification": "Highest qualification",
+            "specialization": "Course / Stream / Specialization",
+            "graduation_year": "Passing year (optional)",
+            "experience": "Work experience",
+            "preferred_role": "Kis type ka role pasand hai? (optional)",
+            "preferred_location": "Preferred job location (optional)",
+            "skills": "Aapki skills (optional)",
             "purpose": "Aapko kis service ki zaroorat hai?",
             "message": "Extra information (optional)",
             "candidate_photo": "Candidate photo (optional)",
             "resume": "Resume / CV (optional)",
         }
         widgets = {
-            "full_name": forms.TextInput(attrs={
-                "class": "form-control", "placeholder": "Example: Rahul Kumar",
-                "autocomplete": "name", "autocapitalize": "words",
-            }),
-            "email": forms.EmailInput(attrs={
-                "class": "form-control", "placeholder": "name@example.com",
-                "autocomplete": "email", "inputmode": "email",
-            }),
-            "phone": forms.TextInput(attrs={
-                "class": "form-control", "placeholder": "10 digit mobile number",
-                "autocomplete": "tel", "inputmode": "numeric", "maxlength": "10",
-                "pattern": "[0-9]{10}",
-            }),
+            "full_name": forms.TextInput(attrs={"class": "form-control", "placeholder": "Example: Rahul Kumar", "autocomplete": "name", "autocapitalize": "words"}),
+            "email": forms.EmailInput(attrs={"class": "form-control", "placeholder": "name@example.com", "autocomplete": "email", "inputmode": "email"}),
+            "phone": forms.TextInput(attrs={"class": "form-control", "placeholder": "10 digit mobile number", "autocomplete": "tel", "inputmode": "numeric", "maxlength": "10", "pattern": "[0-9]{10}"}),
+            "qualification": forms.Select(attrs={"class": "form-select"}, choices=[("", "Qualification select karein")] + list(Application.QUALIFICATION_CHOICES)),
+            "specialization": forms.TextInput(attrs={"class": "form-control", "placeholder": "Example: B.Com, BCA, MBA, Computer Science"}),
+            "graduation_year": forms.TextInput(attrs={"class": "form-control", "placeholder": "Example: 2026", "inputmode": "numeric", "maxlength": "4"}),
+            "experience": forms.Select(attrs={"class": "form-select"}, choices=[("", "Experience select karein")] + list(Application.EXPERIENCE_CHOICES)),
+            "preferred_role": forms.TextInput(attrs={"class": "form-control", "placeholder": "Example: Customer Service, Sales, Operations"}),
+            "preferred_location": forms.TextInput(attrs={"class": "form-control", "placeholder": "Example: Patna, Muzaffarpur, Delhi"}),
+            "skills": forms.Textarea(attrs={"class": "form-control", "rows": 3, "placeholder": "Example: MS Excel, communication, customer handling"}),
             "purpose": forms.Select(attrs={"class": "form-select"}),
-            "message": forms.Textarea(attrs={
-                "class": "form-control", "rows": 4,
-                "placeholder": "Yahan sirf zaroori information likhein (optional)",
-            }),
-            "candidate_photo": forms.ClearableFileInput(attrs={
-                "class": "form-control", "accept": "image/jpeg,image/png",
-            }),
-            "resume": forms.ClearableFileInput(attrs={
-                "class": "form-control", "accept": "application/pdf,.pdf",
-            }),
+            "message": forms.Textarea(attrs={"class": "form-control", "rows": 3, "placeholder": "Yahan sirf zaroori information likhein (optional)"}),
+            "candidate_photo": forms.ClearableFileInput(attrs={"class": "form-control", "accept": "image/jpeg,image/png"}),
+            "resume": forms.ClearableFileInput(attrs={"class": "form-control", "accept": "application/pdf,.pdf"}),
         }
 
     def clean_phone(self):
@@ -58,6 +60,12 @@ class ApplicationForm(forms.ModelForm):
         if not phone.isdigit() or len(phone) != 10:
             raise forms.ValidationError("Please sahi 10 digit mobile number enter karein.")
         return phone
+
+    def clean_graduation_year(self):
+        year = self.cleaned_data.get("graduation_year", "").strip()
+        if year and (not year.isdigit() or len(year) != 4 or int(year) < 1950 or int(year) > date.today().year + 8):
+            raise forms.ValidationError("Please valid 4-digit passing year enter karein.")
+        return year
 
     def clean_candidate_photo(self):
         photo = self.cleaned_data.get("candidate_photo")
@@ -70,20 +78,10 @@ class ApplicationForm(forms.ModelForm):
             if image.format not in ("JPEG", "PNG"):
                 raise forms.ValidationError("Please original JPG ya PNG image upload karein.")
             image = ImageOps.exif_transpose(image).convert("RGB")
-            # Standard portrait frame: 3:4 ratio, 600 x 800 pixels.
-            # ImageOps.fit resizes and center-crops consistently for the site and PDF.
-            image = ImageOps.fit(
-                image, (600, 800), method=Image.Resampling.LANCZOS,
-                centering=(0.5, 0.42),
-            )
+            image = ImageOps.fit(image, (600, 800), method=Image.Resampling.LANCZOS, centering=(0.5, 0.42))
             output = BytesIO()
             image.save(output, format="JPEG", quality=88, optimize=True)
-            resized = SimpleUploadedFile(
-                "candidate-photo.jpg",
-                output.getvalue(),
-                content_type="image/jpeg",
-            )
-            return resized
+            return SimpleUploadedFile("candidate-photo.jpg", output.getvalue(), content_type="image/jpeg")
         except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
             raise forms.ValidationError("Photo file open nahi ho rahi. Please doosri JPG/PNG image choose karein.")
         finally:
