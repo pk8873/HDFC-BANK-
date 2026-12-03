@@ -224,3 +224,33 @@ textarea.form-control { min-height:105px; resize:vertical; }
   .brand-word { font-size:19px; }
   .status-card { padding:18px; }
 }
+
+
+/* Hinglish refresh: homepage highlights and fixed portrait photo frames */
+.hero-mini-points { display:flex; flex-wrap:wrap; gap:18px; margin-top:19px; color:#637987; font-size:11px; font-weight:700; }
+.hero-mini-points span { display:flex; align-items:center; gap:6px; }
+.hero-mini-points b { display:grid; place-items:center; width:17px; height:17px; border-radius:50%; color:#28765f; background:#e0f0e9; font-size:10px; }
+.feature-band { padding:32px 0; background:#f3f7f8; border-top:1px solid #e6edef; border-bottom:1px solid #e6edef; }
+.feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.feature-grid>div { padding:21px; border:1px solid #e0e9eb; border-radius:12px; background:#fff; }
+.feature-icon { display:grid; place-items:center; width:34px; height:34px; margin-bottom:12px; border-radius:9px; color:#fff; background:#1c5a70; font:800 11px Manrope,Arial,sans-serif; }
+.feature-grid h3 { margin:0 0 5px; color:#173b59; font:800 14px Manrope,Arial,sans-serif; }
+.feature-grid p { margin:0; color:#72838d; font-size:11px; line-height:1.7; }
+.photo-preview-wrap { align-items:center; gap:15px; }
+.photo-frame { flex:0 0 90px; width:90px; height:120px; overflow:hidden; border:2px solid #dce7e9; border-radius:9px; background:#edf3f4; box-shadow:0 4px 12px #173b5910; }
+.photo-frame img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+.photo-preview-wrap strong,.photo-preview-wrap span,.photo-preview-wrap small { display:block; }
+.photo-preview-wrap strong { color:#30495a; font-size:12px; }
+.photo-preview-wrap span { margin-top:4px; color:#72838d; font-size:10px; font-weight:500; }
+.photo-preview-wrap small { margin-top:5px; color:#24745f; font-size:9px; font-weight:700; }
+.candidate-summary-photo,.candidate-summary-placeholder { width:78px; height:104px; flex-basis:78px; object-fit:cover; object-position:center; }
+.candidate-summary-placeholder { display:grid; place-items:center; }
+.form-main-card input[type=file] { max-width:100%; }
+.form-control,.form-select { min-height:48px; }
+.form-label { font-size:13px; }
+.field-help { font-size:11px; }
+@media (max-width:767px) {
+  .feature-grid { grid-template-columns:1fr; }
+  .hero-mini-points { gap:10px 14px; }
+  .photo-preview-wrap { align-items:center; }
+}
