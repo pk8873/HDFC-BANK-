@@ -7,6 +7,7 @@ class Application(models.Model):
         ("CAREER_PROFILE", "Career profile banana / Career profile record"),
         ("RESUME_REVIEW", "Resume check karwana / Resume review"),
         ("CAREER_GUIDANCE", "Career guidance lena / Career guidance"),
+        ("RESUME_INTERVIEW", "Resume review + interview preparation / ₹500 independent service"),
     ]
     QUALIFICATION_CHOICES = [
         ("12TH", "12th pass"), ("DIPLOMA", "Diploma"), ("GRADUATE", "Graduate"),
