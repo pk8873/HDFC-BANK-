@@ -60,9 +60,9 @@ def receipt(request, application_id):
     ))
     story = [
         Paragraph("FormSaathi", styles["BrandTitle"]),
-        Paragraph("INDEPENDENT FORM SUPPORT · SUBMISSION RECEIPT", styles["SmallNote"]),
+        Paragraph("INDEPENDENT FORM SUPPORT | SUBMISSION RECEIPT", styles["SmallNote"]),
         Spacer(1, 8 * mm),
-        Paragraph("Submission received", styles["Heading2"]),
+        Paragraph("Aapki submission receive ho gayi hai", styles["Heading2"]),
         Paragraph("Reference ID: <b>%s</b>" % html.escape(str(application.application_id)), styles["BodyText"]),
         Spacer(1, 5 * mm),
     ]
@@ -98,11 +98,11 @@ def receipt(request, application_id):
         story.append(profile)
 
     rows = [
-        ["Service requested", application.get_purpose_display()],
-        ["Additional information", application.message or "Not provided"],
-        ["Submission date", application.created_at.strftime("%d-%m-%Y %I:%M %p")],
-        ["Resume attached", "Yes" if application.resume else "No"],
-        ["Submission status", "Received by FormSaathi"],
+        ["Selected service", application.get_purpose_display()],
+        ["Extra information", application.message or "Not provided"],
+        ["Submit date", application.created_at.strftime("%d-%m-%Y %I:%M %p")],
+        ["Resume upload", "Yes" if application.resume else "No"],
+        ["Status", "Received by FormSaathi"],
     ]
     detail_table = Table(
         [[
