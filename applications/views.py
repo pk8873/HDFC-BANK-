@@ -92,15 +92,21 @@ def receipt(request, application_id):
     else:
         story.append(profile)
 
-    story.append(Paragraph("Education & career preferences", styles["ReceiptHeading"]))
+    story.append(Paragraph("Education, banking profile & role preferences", styles["ReceiptHeading"]))
     detail_rows = [
         ("Highest qualification", application.get_qualification_display() or "Not provided"),
         ("Course / stream", application.specialization),
         ("Passing year", application.graduation_year),
         ("Work experience", application.get_experience_display() or "Not provided"),
         ("Preferred role", application.preferred_role),
+        ("Preferred banking role", application.get_banking_role_display()),
+        ("Banking interest area", application.get_banking_area_display()),
+        ("Banking / finance exposure", application.get_banking_exposure_display()),
+        ("Customer service experience", application.get_customer_service_experience_display()),
         ("Preferred location", application.preferred_location),
-        ("Skills", application.skills),
+        ("Computer / digital skills", application.computer_skills),
+        ("Languages", application.languages_known),
+        ("Other relevant skills", application.skills),
         ("Selected support service", application.get_purpose_display()),
         ("Additional message", application.message),
         ("Resume uploaded", "Yes" if application.resume else "No"),
