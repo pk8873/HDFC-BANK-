@@ -4,9 +4,9 @@ from django.db import models
 
 class Application(models.Model):
     SERVICE_CHOICES = [
-        ("CAREER_PROFILE", "Career profile record"),
-        ("RESUME_REVIEW", "Resume review request"),
-        ("CAREER_GUIDANCE", "General career guidance"),
+        ("CAREER_PROFILE", "Career profile banana / Career profile record"),
+        ("RESUME_REVIEW", "Resume check karwana / Resume review"),
+        ("CAREER_GUIDANCE", "Career guidance lena / Career guidance"),
     ]
 
     application_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
