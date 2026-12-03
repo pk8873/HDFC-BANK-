@@ -121,7 +121,7 @@ def receipt(request, application_id):
             "This document confirms only that the above profile information was submitted to Banking Career Saathi. "
             "It is not a job application submitted to HDFC Bank or another employer, and it is not an interview call, "
             "employment offer, selection confirmation or job guarantee. Banking Career Saathi is independent and is not affiliated "
-            with HDFC Bank or any employer. The ₹500 fee, if selected, is only for the independent Resume Review + Interview Preparation service and is not a recruitment fee. HDFC Bank states that it does not charge candidates at any stage of its recruitment or hiring process. Do not pay anyone for a job, interview or selection. Verify vacancies only "
+            "with HDFC Bank or any employer. The ₹500 fee, if selected, is only for the independent Resume Review + Interview Preparation service and is not a recruitment fee. HDFC Bank states that it does not charge candidates at any stage of its recruitment or hiring process. Do not pay anyone for a job, interview or selection. Verify vacancies only "
             "through the employer's official careers website. Never share OTP, password, UPI PIN, ATM PIN or bank details.",
             styles["ReceiptNote"],
         ),
