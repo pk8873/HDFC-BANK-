@@ -1,12 +1,12 @@
 {% load static %}
 <!doctype html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173b59">
-  <meta name="description" content="FormSaathi is an independent form support service with a simple candidate profile form and downloadable submission receipt.">
-  <title>{% block title %}FormSaathi | Independent Form Support{% endblock %}</title>
+  <meta name="description" content="FormSaathi ek independent form support service hai. Simple candidate form aur PDF submission receipt.">
+  <title>{% block title %}FormSaathi | Aasaan Online Form{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -14,22 +14,22 @@
   <link href="{% static 'style.css' %}" rel="stylesheet">
 </head>
 <body>
-  <div class="notice-bar"><span class="notice-dot"></span> Independent service · Not affiliated with any bank, employer or government department</div>
+  <div class="notice-bar"><span class="notice-dot"></span> Independent service · Kisi bank, company ya government department se affiliated nahi</div>
   <nav class="navbar navbar-expand-lg site-nav" aria-label="Main navigation">
     <div class="container">
       <a class="navbar-brand brand-lockup" href="{% url 'home' %}" aria-label="FormSaathi home">
         <span class="brand-mark" aria-hidden="true"><span>F</span><i></i></span>
-        <span class="brand-word">form<span>saathi</span><small>INDEPENDENT FORM SUPPORT</small></span>
+        <span class="brand-word">form<span>saathi</span><small>AASAAN FORM · CLEAR INFORMATION</small></span>
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menu kholen">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
         <div class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
           <a class="nav-link" href="{% url 'home' %}">Home</a>
-          <a class="nav-link" href="{% url 'home' %}#how-it-works">How it works</a>
-          <a class="nav-link" href="{% url 'home' %}#safety">Safety</a>
-          <a class="btn btn-nav ms-lg-2" href="{% url 'apply' %}">Candidate form <span aria-hidden="true">→</span></a>
+          <a class="nav-link" href="{% url 'home' %}#kaise-kaam-karta-hai">Kaise kaam karta hai</a>
+          <a class="nav-link" href="{% url 'home' %}#zaroori-jaankari">Zaroori jaankari</a>
+          <a class="btn btn-nav ms-lg-2" href="{% url 'apply' %}">Form bharein <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
@@ -39,7 +39,7 @@
       {% for message in messages %}
         <div class="alert alert-warning alert-dismissible fade show" role="alert">
           {{ message }}
-          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Band karein"></button>
         </div>
       {% endfor %}
     </div>
@@ -49,13 +49,13 @@
     <div class="container footer-inner">
       <div class="footer-brand-block">
         <a class="footer-brand" href="{% url 'home' %}">FormSaathi<span>.</span></a>
-        <p>Simple forms. Clear information. Your reference in one place.</p>
+        <p>Aasaan form. Saaf jaankari. Aapki submission receipt ek jagah.</p>
       </div>
       <div class="footer-disclosure">
-        <strong>Independent service notice</strong>
-        FormSaathi is not an official recruitment portal and does not represent HDFC Bank or any other employer. Submitting this form does not apply for a job or send an application to an employer. We do not guarantee jobs, selection or approval. Verify vacancies directly with the relevant organisation.
+        <strong>Zaroori notice</strong>
+        FormSaathi ek independent service hai. Yeh HDFC Bank ya kisi bhi bank/company ka official recruitment portal nahi hai. Is form se kisi employer ko job application nahi bheja jata. Job, selection ya approval ki guarantee nahi di jaati. Vacancy ko hamesha company ki official website par verify karein.
       </div>
-      <div class="footer-bottom">© {% now "Y" %} FormSaathi. All rights reserved. <span>No recruitment fee or payment is collected on this website.</span></div>
+      <div class="footer-bottom">© {% now "Y" %} FormSaathi. All rights reserved. <span>Is website par koi payment ya recruitment fee nahi li jaati.</span></div>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
