@@ -45,7 +45,7 @@
           {% endif %}{% endfor %}
           </div>
         </div>
-        <div class="upload-section"><div class="upload-heading"><span class="form-step">05 · SERVICE & DOCUMENTS</span><h3>Banking Career Saathi support aur uploads</h3><p>Photo aur resume optional hain. Resume Review + Interview Preparation ki combined service fee ₹500 hai; job application/recruitment fee ₹0.</p></div>
+        <div class="upload-section"><div class="upload-heading"><span class="form-step">05 · SERVICE & DOCUMENTS</span><h3>Banking Career Saathi support aur uploads</h3><p>Photo aur resume optional hain. Resume Review + Interview Preparation ki combined service fee ₹500 hai; profile record free hai. Is form par payment collect nahi hota.</p></div>
           <div class="row g-3">
           {% for field in form %}{% if field.name == "purpose" or field.name == "message" or field.name == "candidate_photo" or field.name == "resume" %}
             <div class="col-12"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-star"> *</span>{% endif %}</label>{{ field }}
@@ -59,8 +59,8 @@
         </div>
         <div class="form-privacy-note"><span>i</span><p><strong>Privacy & safety:</strong> Aadhaar/PAN number, bank account, card number, CVV, OTP, UPI PIN, ATM PIN, password ya kisi customer ka confidential data kabhi share na karein. Bank KYC documents yahan upload na karein.</p></div>
         <div class="consent-panel">{{ form.consent }}<label for="{{ form.consent.id_for_label }}">{{ form.consent.label }}<span class="required-star"> *</span></label>{% for error in form.consent.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
-        <div class="form-submit-row"><div><small>Optional support service fee</small><strong>₹500 · Resume + Interview Prep</strong></div><button class="btn btn-primary btn-lg" type="submit">Profile submit karein →</button></div>
-        <p class="submit-hint">Submit hone par Banking Career Saathi reference ID aur PDF receipt generate hogi. Yeh bank ko job application nahi bhejta.</p>
+        <div class="form-submit-row"><div><small>Only if you select the optional service</small><strong>₹500 · Resume + Interview Prep</strong></div><button class="btn btn-primary btn-lg" type="submit">Profile submit karein →</button></div>
+        <p class="submit-hint">Submit hone par profile record aur PDF receipt generate hogi. ₹500 service payment is form se collect nahi hota; service confirmation aur payment details alag se di jayengi. Yeh bank ko job application nahi bhejta.</p>
       </form>
     </div>
     <aside class="form-side-card banking-side-card"><div class="side-card-head"><span class="side-card-mark">F</span><span class="side-tag">BANKING CAREER GUIDE</span></div>
