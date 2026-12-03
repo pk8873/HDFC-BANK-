@@ -1,19 +1,19 @@
 {% extends "base.html" %}
-{% block title %}Candidate form | FormSaathi{% endblock %}
+{% block title %}Candidate Form | FormSaathi{% endblock %}
 {% block content %}
 <section class="form-page">
   <div class="container">
     <div class="form-intro">
-      <a class="back-link" href="{% url 'home' %}">← Back to home</a>
-      <div class="eyebrow mt-3">CANDIDATE PROFILE · उम्मीदवार की जानकारी</div>
-      <h1>Let’s get started<span>.</span></h1>
-      <p>यह फॉर्म धीरे-धीरे भरें। जहाँ * है, वह जानकारी जरूरी है। फोटो और Resume देना आपकी इच्छा पर है। किसी भी जगह OTP, PIN या बैंक की गोपनीय जानकारी न लिखें।</p>
-      <div class="form-progress" aria-label="One-page form"><span></span><span></span><span></span><b>एक आसान फॉर्म · ONE SIMPLE FORM</b></div>
+      <a class="back-link" href="{% url 'home' %}">← Home par wapas jaayein</a>
+      <div class="eyebrow mt-3">CANDIDATE PROFILE · AAPKI JAANKARI</div>
+      <h1>Chaliye, shuru karte hain<span>.</span></h1>
+      <p>Form aaram se bharein. * wale fields zaroori hain. Photo aur Resume optional hain. Agar koi field samajh na aaye to uske neeche diya example dekhein.</p>
+      <div class="form-progress" aria-label="Ek simple form"><span></span><span></span><span></span><b>EK SIMPLE FORM · ONE PAGE</b></div>
     </div>
     <div class="form-layout">
       <div class="form-main-card" id="candidateForm">
         <div class="form-card-heading">
-          <div><span class="form-step">01 / PERSONAL DETAILS</span><h2>आपकी जानकारी / Your details</h2><p>कृपया साफ और सही जानकारी भरें।</p></div>
+          <div><span class="form-step">STEP 01 · PERSONAL DETAILS</span><h2>Aapki basic details</h2><p>Apni sahi aur current information bharein.</p></div>
           <div class="form-card-icon" aria-hidden="true">01</div>
         </div>
         <form method="post" enctype="multipart/form-data" novalidate>
@@ -23,78 +23,82 @@
             <div class="col-12">
               <label class="form-label" for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }} <span class="required-star">*</span></label>
               {{ form.full_name }}
-              <div class="field-help">अपना पूरा नाम लिखें। उदाहरण: Rahul Kumar</div>
+              <div class="field-help">Apna poora naam likhein. Example: Rahul Kumar</div>
               {% for error in form.full_name.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
             </div>
             <div class="col-md-6">
               <label class="form-label" for="{{ form.phone.id_for_label }}">{{ form.phone.label }} <span class="required-star">*</span></label>
               {{ form.phone }}
-              <div class="field-help">10 अंकों का मोबाइल नंबर। उदाहरण: 9876543210</div>
+              <div class="field-help">10 digit mobile number. Example: 9876543210</div>
               {% for error in form.phone.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
             </div>
             <div class="col-md-6">
               <label class="form-label" for="{{ form.email.id_for_label }}">{{ form.email.label }} <span class="required-star">*</span></label>
               {{ form.email }}
-              <div class="field-help">उदाहरण: name@example.com</div>
+              <div class="field-help">Example: name@example.com</div>
               {% for error in form.email.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
             </div>
             <div class="col-12">
               <label class="form-label" for="{{ form.purpose.id_for_label }}">{{ form.purpose.label }} <span class="required-star">*</span></label>
               {{ form.purpose }}
-              <div class="field-help">नीचे दिए विकल्पों में से अपनी जरूरत चुनें।</div>
+              <div class="field-help">List mein se apni zaroorat ke hisaab se ek option choose karein.</div>
               {% for error in form.purpose.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
             </div>
             <div class="col-12">
               <label class="form-label" for="{{ form.message.id_for_label }}">{{ form.message.label }}</label>
               {{ form.message }}
-              <div class="field-help">यह वैकल्पिक है। केवल सामान्य जानकारी लिखें; कोई गोपनीय नंबर नहीं।</div>
+              <div class="field-help">Yeh optional hai. Sirf normal information likhein, secret details nahi.</div>
               {% for error in form.message.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
             </div>
           </div>
           <div class="upload-section">
-            <div class="upload-heading"><span class="form-step">02 / OPTIONAL DOCUMENTS</span><h3>फोटो और Resume / Photo &amp; Resume</h3><p>यदि आपके पास अभी फाइल नहीं है, तो इसे खाली छोड़ सकते हैं।</p></div>
+            <div class="upload-heading"><span class="form-step">STEP 02 · OPTIONAL FILES</span><h3>Photo aur Resume</h3><p>Aapke paas file abhi nahi hai to is section ko skip kar sakte hain.</p></div>
             <div class="row g-3">
               <div class="col-12">
                 <label class="form-label" for="{{ form.candidate_photo.id_for_label }}">{{ form.candidate_photo.label }}</label>
                 {{ form.candidate_photo }}
-                <div class="field-help">JPG या PNG · अधिकतम 2 MB · यह फोटो आपकी PDF Receipt में भी दिखाई देगी।</div>
-                <div class="photo-preview-wrap" id="photoPreviewWrap" hidden><img id="photoPreview" alt="Selected candidate photo preview"><span>Selected photo preview</span></div>
+                <div class="field-help">JPG ya PNG · Max 2 MB. Photo automatically 3:4 portrait size mein resize/crop hogi. Receipt mein bhi isi fixed size mein dikhegi.</div>
+                <div class="photo-preview-wrap" id="photoPreviewWrap" hidden>
+                  <div class="photo-frame"><img id="photoPreview" alt="Aapki selected photo ka preview"></div>
+                  <div><strong>Photo preview</strong><span>Photo fixed frame mein fit kar di gayi hai.</span><small id="photoDimensions">Portrait size · 3:4</small></div>
+                </div>
+                <div class="field-error" id="photoClientError" role="alert" hidden></div>
                 {% for error in form.candidate_photo.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
               </div>
               <div class="col-12">
                 <label class="form-label" for="{{ form.resume.id_for_label }}">{{ form.resume.label }}</label>
                 {{ form.resume }}
-                <div class="field-help">केवल PDF · अधिकतम 5 MB</div>
+                <div class="field-help">Sirf PDF file · Max 5 MB.</div>
                 <div class="file-selected" id="resumeSelected" hidden></div>
                 {% for error in form.resume.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
               </div>
             </div>
           </div>
-          <div class="form-privacy-note" id="privacyNote"><span>i</span><p><strong>आपकी सुरक्षा जरूरी है:</strong> अपना पासवर्ड, OTP, UPI PIN, ATM PIN, Aadhaar/PAN नंबर, कार्ड नंबर या बैंक खाते की जानकारी कभी न दें।</p></div>
+          <div class="form-privacy-note" id="privacyNote"><span>i</span><p><strong>Aapki safety important hai:</strong> Password, OTP, UPI PIN, ATM PIN, Aadhaar/PAN number, card number ya bank account details kabhi mat likhein.</p></div>
           <div class="consent-panel">
             {{ form.consent }}
             <label for="{{ form.consent.id_for_label }}">{{ form.consent.label }} <span class="required-star">*</span></label>
             {% for error in form.consent.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
           </div>
           <div class="form-submit-row">
-            <div><small>इस फॉर्म पर कोई शुल्क नहीं</small><strong>₹0 · Free</strong></div>
-            <button class="btn btn-primary btn-lg" type="submit">Submit details <span aria-hidden="true">→</span></button>
+            <div><small>Is form ko submit karne ka koi charge nahi</small><strong>₹0 · Free</strong></div>
+            <button class="btn btn-primary btn-lg" type="submit">Form submit karein <span aria-hidden="true">→</span></button>
           </div>
-          <p class="submit-hint">Submit करने के बाद अगली स्क्रीन पर आपका Reference ID और PDF Receipt डाउनलोड करने का विकल्प मिलेगा।</p>
+          <p class="submit-hint">Submit hone ke baad aapko Reference ID aur PDF receipt download karne ka option milega.</p>
         </form>
       </div>
       <aside class="form-side-card">
         <div class="side-card-head"><span class="side-card-mark">F</span><span class="side-tag">HELP GUIDE</span></div>
-        <h3>फॉर्म कैसे भरें?</h3>
+        <h3>Form kaise bharein?</h3>
         <ol class="help-steps">
-          <li><b>नाम</b><span>अपना पूरा नाम लिखें।</span></li>
-          <li><b>मोबाइल</b><span>10 अंकों का सही नंबर लिखें।</span></li>
-          <li><b>ईमेल</b><span>ईमेल नहीं है तो पहले एक वैध ईमेल बनाएँ।</span></li>
-          <li><b>फोटो / Resume</b><span>दोनों वैकल्पिक हैं। बाद में भी तैयार कर सकते हैं।</span></li>
-          <li><b>Receipt</b><span>Submit के बाद PDF डाउनलोड करके सुरक्षित रखें।</span></li>
+          <li><b>Poora naam</b><span>Apna first aur last name likhein.</span></li>
+          <li><b>Mobile number</b><span>10 digit ka active number bharein.</span></li>
+          <li><b>Email</b><span>Apna email address sahi type karein.</span></li>
+          <li><b>Photo / Resume</b><span>Dono optional hain. Photo automatically resize hogi.</span></li>
+          <li><b>PDF Receipt</b><span>Submit ke baad receipt download karke save karein.</span></li>
         </ol>
-        <div class="side-callout"><b>कोई Payment नहीं</b><span>हम इस फॉर्म पर पैसे, QR भुगतान या भर्ती शुल्क नहीं लेते।</span></div>
-        <div class="side-disclaimer">FormSaathi स्वतंत्र सेवा है। यह HDFC Bank या किसी अन्य नियोक्ता की आधिकारिक वेबसाइट नहीं है। इस फॉर्म से किसी बैंक/कंपनी में नौकरी का आवेदन जमा नहीं होता।</div>
+        <div class="side-callout"><b>Koi payment nahi</b><span>Yahan koi fee, QR payment ya recruitment charge nahi liya jata.</span></div>
+        <div class="side-disclaimer">FormSaathi independent service hai. Yeh HDFC Bank ya kisi employer ki official website nahi hai. Is form se kisi bank/company mein job application submit nahi hoti.</div>
       </aside>
     </div>
   </div>
@@ -106,18 +110,26 @@
   const photoInput = document.getElementById("id_candidate_photo");
   const photoWrap = document.getElementById("photoPreviewWrap");
   const photoPreview = document.getElementById("photoPreview");
+  const photoError = document.getElementById("photoClientError");
   const resumeInput = document.getElementById("id_resume");
   const resumeSelected = document.getElementById("resumeSelected");
+  let previewUrl = null;
 
   if (photoInput) {
     photoInput.addEventListener("change", function () {
       const file = this.files && this.files[0];
+      photoError.hidden = true;
+      photoError.textContent = "";
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
       if (!file) { photoWrap.hidden = true; photoPreview.removeAttribute("src"); return; }
-      if (!["image/jpeg", "image/png"].includes(file.type) || file.size > 2 * 1024 * 1024) {
-        photoWrap.hidden = true;
-        return;
+      if (!["image/jpeg", "image/png"].includes(file.type)) {
+        photoWrap.hidden = true; photoError.textContent = "Please JPG ya PNG image select karein."; photoError.hidden = false; return;
       }
-      photoPreview.src = URL.createObjectURL(file);
+      if (file.size > 2 * 1024 * 1024) {
+        photoWrap.hidden = true; photoError.textContent = "Photo 2 MB se chhoti honi chahiye."; photoError.hidden = false; return;
+      }
+      previewUrl = URL.createObjectURL(file);
+      photoPreview.src = previewUrl;
       photoWrap.hidden = false;
     });
   }
@@ -125,9 +137,19 @@
     resumeInput.addEventListener("change", function () {
       const file = this.files && this.files[0];
       resumeSelected.hidden = !file;
-      resumeSelected.textContent = file ? "Selected: " + file.name : "";
+      resumeSelected.textContent = file ? "Selected file: " + file.name : "";
     });
   }
+  const form = document.querySelector("#candidateForm form");
+  if (form) form.addEventListener("submit", function (event) {
+    const file = photoInput && photoInput.files && photoInput.files[0];
+    if (file && (!["image/jpeg", "image/png"].includes(file.type) || file.size > 2 * 1024 * 1024)) {
+      event.preventDefault();
+      photoError.textContent = "Photo format ya size sahi nahi hai. JPG/PNG aur 2 MB se kam file choose karein.";
+      photoError.hidden = false;
+      photoInput.focus();
+    }
+  });
 })();
 </script>
 {% endblock %}
