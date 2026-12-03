@@ -1,25 +1,28 @@
 {% extends "base.html" %}
-{% block title %}Profile Submitted | FormSaathi{% endblock %}
+{% block title %}Profile Received | FormSaathi{% endblock %}
 {% block content %}
 <section class="status-page"><div class="container"><div class="status-card">
-  <div class="status-top"><div class="status-icon">✓</div><div><div class="eyebrow">FORM RECEIVED BY FORMSAATHI</div><h1>Aapka profile record submit ho gaya.</h1><p>Submission ka reference ID aur detailed PDF receipt neeche available hai.</p></div></div>
+  <div class="status-top"><div class="status-icon">✓</div><div><div class="eyebrow">FORMSAATHI PROFILE RECEIVED</div><h1>Aapka banking career profile record ho gaya.</h1><p>Yeh confirmation sirf FormSaathi par aapki details receive hone ka record hai.</p></div></div>
   <div class="reference-box"><span>UNIQUE REFERENCE ID</span><code>{{ application.application_id }}</code></div>
-  <div class="candidate-summary">{% if application.candidate_photo %}<img class="candidate-summary-photo" src="{{ application.candidate_photo.url }}" alt="Candidate photo">{% else %}<div class="candidate-summary-placeholder">F</div>{% endif %}<div><span>Candidate name</span><b>{{ application.full_name }}</b><small>{{ application.email }}</small></div></div>
+  <div class="candidate-summary">{% if application.candidate_photo %}<img class="candidate-summary-photo" src="{{ application.candidate_photo.url }}" alt="Candidate photo">{% else %}<div class="candidate-summary-placeholder">F</div>{% endif %}<div><span>Candidate</span><b>{{ application.full_name }}</b><small>{{ application.email }} · {{ application.phone }}</small></div></div>
+  <h3 class="receipt-section-title">Banking career preferences</h3>
   <div class="status-details">
-    <div><span>Mobile number</span><b>{{ application.phone }}</b></div>
     <div><span>Qualification</span><b>{{ application.get_qualification_display|default:"Not provided" }}</b></div>
-    <div><span>Course / Stream</span><b>{{ application.specialization|default:"Not provided" }}</b></div>
-    <div><span>Passing year</span><b>{{ application.graduation_year|default:"Not provided" }}</b></div>
-    <div><span>Experience</span><b>{{ application.get_experience_display|default:"Not provided" }}</b></div>
-    <div><span>Preferred role</span><b>{{ application.preferred_role|default:"Not provided" }}</b></div>
+    <div><span>Course / stream</span><b>{{ application.specialization|default:"Not provided" }}</b></div>
+    <div><span>Work experience</span><b>{{ application.get_experience_display|default:"Not provided" }}</b></div>
+    <div><span>Preferred banking role</span><b>{{ application.get_banking_role_display|default:"Not provided" }}</b></div>
+    <div><span>Banking interest area</span><b>{{ application.get_banking_area_display|default:"Not provided" }}</b></div>
+    <div><span>Banking exposure</span><b>{{ application.get_banking_exposure_display|default:"Not provided" }}</b></div>
+    <div><span>Customer service experience</span><b>{{ application.get_customer_service_experience_display|default:"Not provided" }}</b></div>
     <div><span>Preferred location</span><b>{{ application.preferred_location|default:"Not provided" }}</b></div>
-    <div><span>Selected service</span><b>{{ application.get_purpose_display }}</b></div>
+    <div><span>Computer skills</span><b>{{ application.computer_skills|default:"Not provided" }}</b></div>
+    <div><span>Languages</span><b>{{ application.languages_known|default:"Not provided" }}</b></div>
     <div><span>Resume uploaded</span><b>{% if application.resume %}Yes{% else %}No{% endif %}</b></div>
     <div><span>Submission date</span><b>{{ application.created_at|date:"d M Y, h:i A" }}</b></div>
   </div>
-  <a class="btn btn-primary btn-lg w-100 receipt-download" href="{% url 'receipt' application.application_id %}">↓ Download detailed PDF receipt</a>
-  <p class="receipt-photo-note">Receipt mein aapki profile details aur, agar upload ki hai, photo ka record hoga.</p>
-  <div class="status-footnote"><strong>Important:</strong> Yeh FormSaathi submission receipt hai. Yeh HDFC Bank ya kisi company ka job application, official acknowledgement, interview call, offer ya selection confirmation nahi hai. FormSaathi kisi employer se affiliated nahi hai. Employer recruitment ke liye kisi ko payment na karein.</div>
+  <a class="btn btn-primary btn-lg w-100 receipt-download" href="{% url 'receipt' application.application_id %}">↓ Download professional PDF receipt</a>
+  <p class="receipt-photo-note">PDF mein aapki profile summary, banking preferences aur reference ID hogi.</p>
+  <div class="status-footnote"><strong>Important:</strong> Yeh FormSaathi ka independent profile receipt hai. Yeh kisi bank/employer ko bheji gayi job application, official acknowledgement, interview call, offer ya selection confirmation nahi hai. Kisi bhi bank job ke liye kisi agent ko payment na karein.</div>
   <a class="text-link d-inline-block mt-4" href="{% url 'home' %}">← Home par wapas jaayein</a>
 </div></div></section>
 {% endblock %}
