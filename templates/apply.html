@@ -9,7 +9,7 @@
       <p>नीचे दिए गए आसान फॉर्म से FormSaathi पर अपना प्रोफाइल रिकॉर्ड भेजें। हर जरूरी जानकारी के साथ सरल निर्देश दिए गए हैं।</p>
     </div>
     <div class="form-layout">
-      <div class="form-main-card">
+      <div class="form-main-card" id="candidateForm">
         <div class="form-card-heading">
           <div><span class="form-step">एक आसान फॉर्म · ONE SIMPLE FORM</span><h2>आपकी जानकारी / Your details</h2><p>* लगे हुए फील्ड भरना जरूरी है। फोटो और Resume वैकल्पिक हैं।</p></div>
           <div class="form-card-icon">▤</div>
@@ -31,7 +31,7 @@
               </div>
             {% endfor %}
           </div>
-          <div class="form-privacy-note"><span>i</span><p>अपना पासवर्ड, OTP, UPI PIN, ATM PIN, Aadhaar/PAN नंबर या बैंक खाते की जानकारी कभी न दें। केवल जरूरी जानकारी भरें।</p></div>
+          <div class="form-privacy-note" id="privacyNote"><span>i</span><p>अपना पासवर्ड, OTP, UPI PIN, ATM PIN, Aadhaar/PAN नंबर या बैंक खाते की जानकारी कभी न दें। केवल जरूरी जानकारी भरें।</p></div>
           <div class="form-submit-row"><div><small>कोई आवेदन शुल्क नहीं</small><strong>₹0</strong></div><button class="btn btn-primary btn-lg" type="submit">प्रोफाइल जमा करें / Submit <span aria-hidden="true">→</span></button></div>
         </form>
       </div>
