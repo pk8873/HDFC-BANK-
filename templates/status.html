@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% block title %}Profile Received | FormSaathi{% endblock %}
+{% block title %}Profile Received | Banking Career Saathi{% endblock %}
 {% block content %}
 <section class="status-page"><div class="container"><div class="status-card">
-  <div class="status-top"><div class="status-icon">✓</div><div><div class="eyebrow">FORMSAATHI PROFILE RECEIVED</div><h1>Aapka banking career profile record ho gaya.</h1><p>Yeh confirmation sirf FormSaathi par aapki details receive hone ka record hai.</p></div></div>
+  <div class="status-top"><div class="status-icon">✓</div><div><div class="eyebrow">FORMSAATHI PROFILE RECEIVED</div><h1>Aapka banking career profile record ho gaya.</h1><p>Yeh confirmation sirf Banking Career Saathi par aapki details receive hone ka record hai.</p></div></div>
   <div class="reference-box"><span>UNIQUE REFERENCE ID</span><code>{{ application.application_id }}</code></div>
   <div class="candidate-summary">{% if application.candidate_photo %}<img class="candidate-summary-photo" src="{{ application.candidate_photo.url }}" alt="Candidate photo">{% else %}<div class="candidate-summary-placeholder">F</div>{% endif %}<div><span>Candidate</span><b>{{ application.full_name }}</b><small>{{ application.email }} · {{ application.phone }}</small></div></div>
   <h3 class="receipt-section-title">Banking career preferences</h3>
@@ -22,7 +22,7 @@
   </div>
   <a class="btn btn-primary btn-lg w-100 receipt-download" href="{% url 'receipt' application.application_id %}">↓ Download professional PDF receipt</a>
   <p class="receipt-photo-note">PDF mein aapki profile summary, banking preferences aur reference ID hogi.</p>
-  <div class="status-footnote"><strong>Important:</strong> Yeh FormSaathi ka independent profile receipt hai. Yeh kisi bank/employer ko bheji gayi job application, official acknowledgement, interview call, offer ya selection confirmation nahi hai. Kisi bhi bank job ke liye kisi agent ko payment na karein.</div>
+  <div class="status-footnote"><strong>Important:</strong> Yeh Banking Career Saathi ka independent profile receipt hai. Yeh kisi bank/employer ko bheji gayi job application, official acknowledgement, interview call, offer ya selection confirmation nahi hai. Kisi bhi bank job ke liye kisi agent ko payment na karein.</div>
   <a class="text-link d-inline-block mt-4" href="{% url 'home' %}">← Home par wapas jaayein</a>
 </div></div></section>
 {% endblock %}
