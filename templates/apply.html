@@ -1,104 +1,86 @@
 {% extends "base.html" %}
-{% block title %}Candidate Form | FormSaathi{% endblock %}
+{% block title %}Candidate Career Profile | FormSaathi{% endblock %}
 {% block content %}
 <section class="form-page">
   <div class="container">
     <div class="form-intro">
       <a class="back-link" href="{% url 'home' %}">← Home par wapas jaayein</a>
-      <div class="eyebrow mt-3">CANDIDATE PROFILE · AAPKI JAANKARI</div>
-      <h1>Chaliye, shuru karte hain<span>.</span></h1>
-      <p>Form aaram se bharein. * wale fields zaroori hain. Photo aur Resume optional hain. Agar koi field samajh na aaye to uske neeche diya example dekhein.</p>
-      <div class="form-progress" aria-label="Ek simple form"><span></span><span></span><span></span><b>EK SIMPLE FORM · ONE PAGE</b></div>
+      <div class="eyebrow mt-3">CAREER PROFILE · AAPKI JAANKARI</div>
+      <h1>Apna career profile banayein<span>.</span></h1>
+      <p>Yeh FormSaathi ka independent career-support form hai, kisi bank ka recruitment form nahi. * wale fields zaroori hain; baaki optional hain. Sirf sahi information bharein.</p>
+      <div class="form-progress"><span></span><span></span><span></span><b>ONE-PAGE PROFILE</b></div>
     </div>
     <div class="form-layout">
       <div class="form-main-card" id="candidateForm">
-        <div class="form-card-heading">
-          <div><span class="form-step">STEP 01 · PERSONAL DETAILS</span><h2>Aapki basic details</h2><p>Apni sahi aur current information bharein.</p></div>
-          <div class="form-card-icon" aria-hidden="true">01</div>
-        </div>
+        <div class="form-card-heading"><div><span class="form-step">STEP 01 · PERSONAL DETAILS</span><h2>Contact information</h2><p>Aapse contact karne ke liye basic details.</p></div><div class="form-card-icon">01</div></div>
         <form method="post" enctype="multipart/form-data" novalidate>
           {% csrf_token %}
           {% if form.non_field_errors %}<div class="form-error-summary" role="alert">{{ form.non_field_errors }}</div>{% endif %}
           <div class="row g-3">
-            <div class="col-12">
-              <label class="form-label" for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }} <span class="required-star">*</span></label>
-              {{ form.full_name }}
-              <div class="field-help">Apna poora naam likhein. Example: Rahul Kumar</div>
-              {% for error in form.full_name.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
-            </div>
-            <div class="col-md-6">
-              <label class="form-label" for="{{ form.phone.id_for_label }}">{{ form.phone.label }} <span class="required-star">*</span></label>
-              {{ form.phone }}
-              <div class="field-help">10 digit mobile number. Example: 9876543210</div>
-              {% for error in form.phone.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
-            </div>
-            <div class="col-md-6">
-              <label class="form-label" for="{{ form.email.id_for_label }}">{{ form.email.label }} <span class="required-star">*</span></label>
-              {{ form.email }}
-              <div class="field-help">Example: name@example.com</div>
-              {% for error in form.email.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
-            </div>
-            <div class="col-12">
-              <label class="form-label" for="{{ form.purpose.id_for_label }}">{{ form.purpose.label }} <span class="required-star">*</span></label>
-              {{ form.purpose }}
-              <div class="field-help">List mein se apni zaroorat ke hisaab se ek option choose karein.</div>
-              {% for error in form.purpose.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
-            </div>
-            <div class="col-12">
-              <label class="form-label" for="{{ form.message.id_for_label }}">{{ form.message.label }}</label>
-              {{ form.message }}
-              <div class="field-help">Yeh optional hai. Sirf normal information likhein, secret details nahi.</div>
-              {% for error in form.message.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+            {% for field in form %}
+              {% if field.name == "full_name" or field.name == "phone" or field.name == "email" %}
+                <div class="{% if field.name == 'full_name' %}col-12{% else %}col-md-6{% endif %}">
+                  <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="required-star">*</span>{% endif %}</label>
+                  {{ field }}
+                  {% if field.name == "full_name" %}<div class="field-help">Example: Rahul Kumar</div>{% elif field.name == "phone" %}<div class="field-help">10 digit active mobile number.</div>{% else %}<div class="field-help">Example: name@example.com</div>{% endif %}
+                  {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="upload-section">
+            <div class="upload-heading"><span class="form-step">STEP 02 · EDUCATION & EXPERIENCE</span><h3>Education aur work profile</h3><p>Yeh details career profile ko samajhne mein madad karti hain. Sensitive ID ya banking details mat bharein.</p></div>
+            <div class="row g-3">
+              {% for field in form %}
+                {% if field.name == "qualification" or field.name == "specialization" or field.name == "graduation_year" or field.name == "experience" %}
+                  <div class="{% if field.name == 'specialization' %}col-md-6{% else %}col-md-6{% endif %}">
+                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+                    {% if field.name == "specialization" %}<div class="field-help">Example: BCA / B.Com / MBA / IT</div>{% endif %}
+                    {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+                  </div>
+                {% endif %}
+              {% endfor %}
+              {% for field in form %}
+                {% if field.name == "preferred_role" or field.name == "preferred_location" or field.name == "skills" %}
+                  <div class="col-12"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+                    {% if field.name == "preferred_role" %}<div class="field-help">Example: Customer service, sales, operations, back office. Yeh preference hai, vacancy nahi.</div>{% elif field.name == "preferred_location" %}<div class="field-help">Example: Patna, Muzaffarpur, Vaishali.</div>{% else %}<div class="field-help">Example: MS Excel, communication, customer handling.</div>{% endif %}
+                    {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+                  </div>
+                {% endif %}
+              {% endfor %}
             </div>
           </div>
           <div class="upload-section">
-            <div class="upload-heading"><span class="form-step">STEP 02 · OPTIONAL FILES</span><h3>Photo aur Resume</h3><p>Aapke paas file abhi nahi hai to is section ko skip kar sakte hain.</p></div>
+            <div class="upload-heading"><span class="form-step">STEP 03 · SERVICE & FILES</span><h3>Support service aur documents</h3><p>Photo aur Resume optional hain.</p></div>
             <div class="row g-3">
-              <div class="col-12">
-                <label class="form-label" for="{{ form.candidate_photo.id_for_label }}">{{ form.candidate_photo.label }}</label>
-                {{ form.candidate_photo }}
-                <div class="field-help">JPG ya PNG · Max 2 MB. Photo automatically 3:4 portrait size mein resize/crop hogi. Receipt mein bhi isi fixed size mein dikhegi.</div>
-                <div class="photo-preview-wrap" id="photoPreviewWrap" hidden>
-                  <div class="photo-frame"><img id="photoPreview" alt="Aapki selected photo ka preview"></div>
-                  <div><strong>Photo preview</strong><span>Photo fixed frame mein fit kar di gayi hai.</span><small id="photoDimensions">Portrait size · 3:4</small></div>
-                </div>
-                <div class="field-error" id="photoClientError" role="alert" hidden></div>
-                {% for error in form.candidate_photo.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
-              </div>
-              <div class="col-12">
-                <label class="form-label" for="{{ form.resume.id_for_label }}">{{ form.resume.label }}</label>
-                {{ form.resume }}
-                <div class="field-help">Sirf PDF file · Max 5 MB.</div>
-                <div class="file-selected" id="resumeSelected" hidden></div>
-                {% for error in form.resume.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
-              </div>
+              {% for field in form %}
+                {% if field.name == "purpose" or field.name == "message" or field.name == "candidate_photo" or field.name == "resume" %}
+                  <div class="col-12"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="required-star">*</span>{% endif %}</label>{{ field }}
+                    {% if field.name == "purpose" %}<div class="field-help">Profile record, resume review ya general career guidance mein se select karein.</div>{% elif field.name == "message" %}<div class="field-help">Optional. OTP, password, bank details ya identity number na likhein.</div>{% elif field.name == "candidate_photo" %}<div class="field-help">JPG/PNG · Max 2 MB. Image automatically 600 × 800 px (3:4) mein resize/crop hogi.</div><div class="photo-preview-wrap" id="photoPreviewWrap" hidden><div class="photo-frame"><img id="photoPreview" alt="Selected photo preview"></div><div><strong>Photo preview</strong><span>Fixed portrait frame · 3:4</span><small>600 × 800 px output</small></div></div><div class="field-error" id="photoClientError" hidden></div>{% elif field.name == "resume" %}<div class="field-help">PDF only · Max 5 MB.</div><div class="file-selected" id="resumeSelected" hidden></div>{% endif %}
+                    {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+                  </div>
+                {% endif %}
+              {% endfor %}
             </div>
           </div>
-          <div class="form-privacy-note" id="privacyNote"><span>i</span><p><strong>Aapki safety important hai:</strong> Password, OTP, UPI PIN, ATM PIN, Aadhaar/PAN number, card number ya bank account details kabhi mat likhein.</p></div>
-          <div class="consent-panel">
-            {{ form.consent }}
-            <label for="{{ form.consent.id_for_label }}">{{ form.consent.label }} <span class="required-star">*</span></label>
-            {% for error in form.consent.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
-          </div>
-          <div class="form-submit-row">
-            <div><small>Is form ko submit karne ka koi charge nahi</small><strong>₹0 · Free</strong></div>
-            <button class="btn btn-primary btn-lg" type="submit">Form submit karein <span aria-hidden="true">→</span></button>
-          </div>
-          <p class="submit-hint">Submit hone ke baad aapko Reference ID aur PDF receipt download karne ka option milega.</p>
+          <div class="form-privacy-note"><span>i</span><p><strong>Privacy & safety:</strong> Aadhaar/PAN number, date of birth, bank account, card details, OTP, UPI PIN ya password yahan kabhi mat dein. Sirf zaroori career information share karein.</p></div>
+          <div class="consent-panel">{{ form.consent }}<label for="{{ form.consent.id_for_label }}">{{ form.consent.label }} <span class="required-star">*</span></label>{% for error in form.consent.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
+          <div class="form-submit-row"><div><small>Employer recruitment fee</small><strong>₹0 · No job fee</strong></div><button class="btn btn-primary btn-lg" type="submit">Profile submit karein <span aria-hidden="true">→</span></button></div>
+          <p class="submit-hint">Submit ke baad reference ID aur detailed PDF receipt milegi. Yeh employer ko job application nahi bhejta.</p>
         </form>
       </div>
       <aside class="form-side-card">
-        <div class="side-card-head"><span class="side-card-mark">F</span><span class="side-tag">HELP GUIDE</span></div>
-        <h3>Form kaise bharein?</h3>
+        <div class="side-card-head"><span class="side-card-mark">F</span><span class="side-tag">CANDIDATE GUIDE</span></div>
+        <h3>Form bharne se pehle</h3>
         <ol class="help-steps">
-          <li><b>Poora naam</b><span>Apna first aur last name likhein.</span></li>
-          <li><b>Mobile number</b><span>10 digit ka active number bharein.</span></li>
-          <li><b>Email</b><span>Apna email address sahi type karein.</span></li>
-          <li><b>Photo / Resume</b><span>Dono optional hain. Photo automatically resize hogi.</span></li>
-          <li><b>PDF Receipt</b><span>Submit ke baad receipt download karke save karein.</span></li>
+          <li><b>Contact details</b><span>Apna active phone aur email sahi bharein.</span></li>
+          <li><b>Education</b><span>Highest qualification, course aur passing year batayein.</span></li>
+          <li><b>Experience</b><span>Fresher ya experience range choose karein.</span></li>
+          <li><b>Role preference</b><span>Apni pasand ka role aur city batayein. Yeh job offer nahi hai.</span></li>
+          <li><b>Documents</b><span>Photo/Resume optional hain. PDF receipt submit ke baad milegi.</span></li>
         </ol>
-        <div class="side-callout"><b>Koi payment nahi</b><span>Yahan koi fee, QR payment ya recruitment charge nahi liya jata.</span></div>
-        <div class="side-disclaimer">FormSaathi independent service hai. Yeh HDFC Bank ya kisi employer ki official website nahi hai. Is form se kisi bank/company mein job application submit nahi hoti.</div>
+        <div class="side-callout"><b>Recruitment fee: ₹0</b><span>HDFC Bank apni hiring process ke kisi stage par candidate se fee nahi leta. Kisi ko job ke liye paise na dein.</span></div>
+        <div class="side-disclaimer">FormSaathi independent career-support service hai. Yeh HDFC Bank ya kisi employer ka portal nahi hai. Vacancy ke liye employer ki official careers site par khud apply karein.</div>
       </aside>
     </div>
   </div>
@@ -114,41 +96,19 @@
   const resumeInput = document.getElementById("id_resume");
   const resumeSelected = document.getElementById("resumeSelected");
   let previewUrl = null;
-
-  if (photoInput) {
-    photoInput.addEventListener("change", function () {
-      const file = this.files && this.files[0];
-      photoError.hidden = true;
-      photoError.textContent = "";
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      if (!file) { photoWrap.hidden = true; photoPreview.removeAttribute("src"); return; }
-      if (!["image/jpeg", "image/png"].includes(file.type)) {
-        photoWrap.hidden = true; photoError.textContent = "Please JPG ya PNG image select karein."; photoError.hidden = false; return;
-      }
-      if (file.size > 2 * 1024 * 1024) {
-        photoWrap.hidden = true; photoError.textContent = "Photo 2 MB se chhoti honi chahiye."; photoError.hidden = false; return;
-      }
-      previewUrl = URL.createObjectURL(file);
-      photoPreview.src = previewUrl;
-      photoWrap.hidden = false;
-    });
-  }
-  if (resumeInput) {
-    resumeInput.addEventListener("change", function () {
-      const file = this.files && this.files[0];
-      resumeSelected.hidden = !file;
-      resumeSelected.textContent = file ? "Selected file: " + file.name : "";
-    });
-  }
-  const form = document.querySelector("#candidateForm form");
-  if (form) form.addEventListener("submit", function (event) {
-    const file = photoInput && photoInput.files && photoInput.files[0];
-    if (file && (!["image/jpeg", "image/png"].includes(file.type) || file.size > 2 * 1024 * 1024)) {
-      event.preventDefault();
-      photoError.textContent = "Photo format ya size sahi nahi hai. JPG/PNG aur 2 MB se kam file choose karein.";
-      photoError.hidden = false;
-      photoInput.focus();
+  if (photoInput) photoInput.addEventListener("change", function () {
+    const file = this.files && this.files[0];
+    if (photoError) { photoError.hidden = true; photoError.textContent = ""; }
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    if (!file) { if (photoWrap) photoWrap.hidden = true; return; }
+    if (!["image/jpeg", "image/png"].includes(file.type) || file.size > 2 * 1024 * 1024) {
+      photoWrap.hidden = true; photoError.textContent = "JPG/PNG image 2 MB se chhoti honi chahiye."; photoError.hidden = false; return;
     }
+    previewUrl = URL.createObjectURL(file); photoPreview.src = previewUrl; photoWrap.hidden = false;
+  });
+  if (resumeInput) resumeInput.addEventListener("change", function () {
+    const file = this.files && this.files[0]; resumeSelected.hidden = !file;
+    resumeSelected.textContent = file ? "Selected PDF: " + file.name : "";
   });
 })();
 </script>
