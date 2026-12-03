@@ -1,42 +1,74 @@
 {% extends "base.html" %}
-{% block title %}FormSaathi | Simple, clear online forms{% endblock %}
+{% block title %}FormSaathi | Aasaan Form, Clear Process{% endblock %}
 {% block content %}
 <section class="hero-section">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <div class="eyebrow"><span class="eyebrow-dot"></span> SIMPLE. CLEAR. INDEPENDENT.</div>
-      <h1>Online forms,<br><span>made simpler.</span></h1>
-      <p class="hero-lead">A straightforward place to submit your information, review the service charge and keep your reference details in one place.</p>
-      <div class="hero-actions"><a class="btn btn-primary btn-lg" href="/apply/">Start your form <span aria-hidden="true">→</span></a><a class="text-link" href="#how-it-works">See how it works</a></div>
-      <div class="hero-note"><span class="note-icon">i</span> Independent service — not an employer or official recruitment website.</div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> AASAAN · CLEAR · INDEPENDENT</div>
+      <h1>Form bharna ab<br><span>aur bhi aasaan.</span></h1>
+      <p class="hero-lead">Apni basic details ek simple form mein bharein. Photo ya Resume optional hai. Submit karne ke baad apni PDF receipt download karke save kar sakte hain.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="{% url 'apply' %}">Abhi form bharein <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="#kaise-kaam-karta-hai">Process dekhein</a>
+      </div>
+      <div class="hero-note"><span class="note-icon">i</span> Yeh independent support service hai, kisi bank ya company ki official job website nahi.</div>
+      <div class="hero-mini-points"><span><b>✓</b> Simple form</span><span><b>✓</b> No payment</span><span><b>✓</b> PDF receipt</span></div>
     </div>
-    <div class="hero-visual" aria-label="Illustration of a digital form">
+    <div class="hero-visual" aria-label="Form aur PDF receipt ka illustration">
       <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
       <div class="form-preview">
-        <div class="preview-top"><span class="preview-icon">F</span><div><b>Form submission</b><small>YOUR DETAILS</small></div><span class="preview-menu">•••</span></div>
-        <div class="preview-line wide"></div><div class="preview-line"></div>
-        <div class="preview-label">Personal information</div>
-        <div class="preview-field"><span>Full name</span><b>••••••••••</b></div>
+        <div class="preview-top"><span class="preview-icon">F</span><div><b>Candidate Details</b><small>FORMSAATHI · AAPKI JAANKARI</small></div><span class="preview-menu">•••</span></div>
+        <div class="preview-label">Personal details / Vyaktigat jaankari</div>
+        <div class="preview-field"><span>Poora naam</span><b>••••••••••</b></div>
+        <div class="preview-field"><span>Mobile number</span><b>••••••••••</b></div>
         <div class="preview-field"><span>Email address</span><b>••••••••••</b></div>
-        <div class="preview-field"><span>Phone number</span><b>••••••••••</b></div>
-        <div class="preview-status"><span class="status-check">✓</span><span><b>Ready for review</b><small>Check your details before continuing</small></span></div>
+        <div class="preview-status"><span class="status-check">✓</span><span><b>PDF Receipt Ready</b><small>Submit ke baad download karein</small></span></div>
       </div>
-      <div class="floating-chip chip-top"><span>✓</span> Clear steps</div>
-      <div class="floating-chip chip-bottom"><span>₹</span> Fee shown upfront</div>
+      <div class="floating-chip chip-top"><span>✓</span> Step-by-step form</div>
+      <div class="floating-chip chip-bottom"><span>PDF</span> Photo ke saath receipt</div>
     </div>
   </div>
 </section>
-<section class="trust-strip"><div class="container trust-grid"><div><b>01</b><span>Easy-to-follow form</span></div><div><b>02</b><span>Charge shown before payment</span></div><div><b>03</b><span>Application reference ID</span></div></div></section>
-<section class="section-block" id="how-it-works">
+<section class="trust-strip">
+  <div class="container trust-grid">
+    <div><b>01</b><span>Simple Hinglish guidance</span></div>
+    <div><b>02</b><span>Koi payment nahi</span></div>
+    <div><b>03</b><span>Downloadable PDF receipt</span></div>
+  </div>
+</section>
+<section class="section-block" id="kaise-kaam-karta-hai">
   <div class="container">
-    <div class="section-heading"><div class="eyebrow">HOW IT WORKS</div><h2>Three simple steps.<br><span>No unnecessary complexity.</span></h2><p>Review each step before you submit. You stay informed about the service and its cost.</p></div>
+    <div class="section-heading">
+      <div class="eyebrow">SIMPLE PROCESS</div>
+      <h2>Bas 3 simple steps.<br><span>Har step aasani se samjhein.</span></h2>
+      <p>Aaram se form bharein. Submit karne se pehle apni details check kar lein.</p>
+    </div>
     <div class="steps-grid">
-      <article class="step-card"><div class="step-number">01</div><div class="step-icon">▤</div><h3>Enter your details</h3><p>Complete the form with accurate information. Only provide details relevant to the service.</p></article>
-      <article class="step-card"><div class="step-number">02</div><div class="step-icon">₹</div><h3>Review the charge</h3><p>The independent service charge is <strong>₹500</strong>. Payment is available only when the payment gateway is configured.</p></article>
-      <article class="step-card"><div class="step-number">03</div><div class="step-icon">↗</div><h3>Keep your reference</h3><p>Use your unique reference ID to revisit your submission status and access a receipt after verified payment.</p></article>
+      <article class="step-card"><div class="step-number">01</div><div class="step-icon">01</div><h3>Apni details bharein</h3><p>Naam, mobile, email aur service select karein. Photo aur Resume dena optional hai.</p></article>
+      <article class="step-card"><div class="step-number">02</div><div class="step-icon">02</div><h3>Details check karke submit karein</h3><p>Submit se pehle ek baar sab details dekh lein. Is website par koi payment ya QR code nahi hai.</p></article>
+      <article class="step-card"><div class="step-number">03</div><div class="step-icon">03</div><h3>PDF receipt download karein</h3><p>Submit hone par unique Reference ID milegi. Photo upload ki hai to receipt mein photo bhi aayegi.</p></article>
     </div>
   </div>
 </section>
-<section class="cta-section"><div class="container cta-inner"><div><div class="eyebrow">READY WHEN YOU ARE</div><h2>Start with a clear first step.</h2><p>Review the service information and fee before you continue.</p></div><a class="btn btn-light btn-lg" href="/apply/">Continue to form <span aria-hidden="true">→</span></a></div></section>
-<section class="disclosure-section"><div class="container"><div class="disclosure-card"><div class="disclosure-symbol">!</div><div><h3>Please read before continuing</h3><p>FormSaathi is an independent form assistance service. It is not connected to HDFC Bank, any other bank, employer or government department. This website does not accept or forward job applications to employers and cannot promise recruitment, selection or approval. For genuine vacancies, apply only through the employer’s official careers website. Never share passwords, OTPs, UPI PINs or card PINs.</p></div></div></div></section>
+<section class="feature-band">
+  <div class="container feature-grid">
+    <div><div class="feature-icon">01</div><h3>Aasaan form</h3><p>Har field ke neeche example aur simple instructions.</p></div>
+    <div><div class="feature-icon">02</div><h3>Photo auto-fit</h3><p>Photo ko fixed passport-style size mein adjust kiya jayega.</p></div>
+    <div><div class="feature-icon">03</div><h3>PDF record</h3><p>Apni submission details aur photo ke saath receipt save karein.</p></div>
+  </div>
+</section>
+<section class="cta-section">
+  <div class="container cta-inner">
+    <div><div class="eyebrow">SHURU KAREIN</div><h2>Ready hain? Form yahin se bharein.</h2><p>Photo aur Resume optional hain. Form submit karne ke liye koi payment nahi.</p></div>
+    <a class="btn btn-light btn-lg" href="{% url 'apply' %}">Candidate form kholen <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<section class="disclosure-section" id="zaroori-jaankari">
+  <div class="container">
+    <div class="disclosure-card">
+      <div class="disclosure-symbol">!</div>
+      <div><h3>Form bharne se pehle yeh zaroor padhein</h3><p>FormSaathi ek independent form support service hai. Yeh HDFC Bank, kisi doosre bank, employer ya government department se juda hua nahi hai. Is form se kisi company/bank mein job application submit nahi hoti. Hum job, selection ya approval ki guarantee nahi dete. Genuine vacancy ke liye employer ki official careers website par hi apply karein. Yahan password, OTP, UPI PIN, ATM PIN, Aadhaar/PAN number ya bank details kabhi share na karein.</p></div>
+    </div>
+  </div>
+</section>
 {% endblock %}
