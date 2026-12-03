@@ -1,13 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Banking Career Profile | FormSaathi{% endblock %}
+{% block title %}Banking Career Profile | Banking Career Saathi{% endblock %}
 {% block content %}
 <section class="form-page banking-form-page"><div class="container">
   <div class="form-intro">
     <a class="back-link" href="{% url 'home' %}">← Home par wapas jaayein</a>
     <div class="eyebrow mt-3">BANKING CAREER PROFILE · INDEPENDENT SUPPORT</div>
     <h1>Banking career profile<span>.</span></h1>
-    <p>Banking aur financial-services sector mein apni skills, education aur role preference record karein. Yeh FormSaathi ka independent profile form hai—kisi bank ki official job application nahi.</p>
-    <div class="banking-safety-banner"><b>Important:</b> Kisi bhi bank ke naam par registration, interview ya selection fee mat dein. Yeh form kisi bank ko submit nahi hota.</div>
+    <p>Banking aur financial-services sector mein apni skills, education aur role preference record karein. Yeh Banking Career Saathi ka independent profile form hai—kisi bank ki official job application nahi.</p>
+    <div class="banking-safety-banner"><b>Important:</b> Kisi bhi bank ke naam par registration, interview ya selection fee mat dein. Yeh form kisi bank ko submit nahi hota. Profile record free hai; ₹500 sirf optional Resume Review + Interview Preparation service ke liye hai.</div>
     <div class="form-progress"><span></span><span></span><span></span><b>PROFILE FORM</b></div>
   </div>
   <div class="form-layout">
@@ -45,7 +45,7 @@
           {% endif %}{% endfor %}
           </div>
         </div>
-        <div class="upload-section"><div class="upload-heading"><span class="form-step">05 · SERVICE & DOCUMENTS</span><h3>FormSaathi support aur uploads</h3><p>Photo aur resume optional hain.</p></div>
+        <div class="upload-section"><div class="upload-heading"><span class="form-step">05 · SERVICE & DOCUMENTS</span><h3>Banking Career Saathi support aur uploads</h3><p>Photo aur resume optional hain. Resume Review + Interview Preparation ki combined service fee ₹500 hai; job application/recruitment fee ₹0.</p></div>
           <div class="row g-3">
           {% for field in form %}{% if field.name == "purpose" or field.name == "message" or field.name == "candidate_photo" or field.name == "resume" %}
             <div class="col-12"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-star"> *</span>{% endif %}</label>{{ field }}
@@ -59,15 +59,15 @@
         </div>
         <div class="form-privacy-note"><span>i</span><p><strong>Privacy & safety:</strong> Aadhaar/PAN number, bank account, card number, CVV, OTP, UPI PIN, ATM PIN, password ya kisi customer ka confidential data kabhi share na karein. Bank KYC documents yahan upload na karein.</p></div>
         <div class="consent-panel">{{ form.consent }}<label for="{{ form.consent.id_for_label }}">{{ form.consent.label }}<span class="required-star"> *</span></label>{% for error in form.consent.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
-        <div class="form-submit-row"><div><small>Employer recruitment fee</small><strong>₹0 · No job fee</strong></div><button class="btn btn-primary btn-lg" type="submit">Profile submit karein →</button></div>
-        <p class="submit-hint">Submit hone par FormSaathi reference ID aur PDF receipt generate hogi. Yeh bank ko job application nahi bhejta.</p>
+        <div class="form-submit-row"><div><small>Optional support service fee</small><strong>₹500 · Resume + Interview Prep</strong></div><button class="btn btn-primary btn-lg" type="submit">Profile submit karein →</button></div>
+        <p class="submit-hint">Submit hone par Banking Career Saathi reference ID aur PDF receipt generate hogi. Yeh bank ko job application nahi bhejta.</p>
       </form>
     </div>
     <aside class="form-side-card banking-side-card"><div class="side-card-head"><span class="side-card-mark">F</span><span class="side-tag">BANKING CAREER GUIDE</span></div>
       <h3>Banking profile mein kya dekha jaata hai?</h3>
       <ul class="banking-checklist"><li><b>Education</b><span>Graduation/course aur relevant subjects.</span></li><li><b>Customer handling</b><span>Communication, listening aur service experience.</span></li><li><b>Accuracy & responsibility</b><span>Record keeping, attention to detail aur process discipline.</span></li><li><b>Computer knowledge</b><span>Excel, email, typing aur digital tools.</span></li><li><b>Role preference</b><span>Branch, operations, sales, loans ya customer support.</span></li></ul>
       <div class="side-callout"><b>Fraud se savdhan</b><span>Job, interview, offer letter ya selection ke liye kisi agent ko paise na dein. Vacancy employer ki official careers website par verify karein.</span></div>
-      <div class="side-disclaimer">FormSaathi independent career-support service hai. Iska kisi bank/employer se affiliation nahi hai aur yeh hiring decision nahi karta.</div>
+      <div class="side-disclaimer">Banking Career Saathi independent career-support service hai. Iska kisi bank/employer se affiliation nahi hai aur yeh hiring decision nahi karta.</div>
     </aside>
   </div>
 </div></section>
