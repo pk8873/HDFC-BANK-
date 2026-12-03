@@ -46,8 +46,8 @@ def receipt(request, application_id):
     document = SimpleDocTemplate(
         buffer, pagesize=A4, rightMargin=19 * mm, leftMargin=19 * mm,
         topMargin=17 * mm, bottomMargin=18 * mm,
-        title="FormSaathi - Candidate Profile Submission Receipt",
-        author="FormSaathi",
+        title="Banking Career Saathi - Candidate Profile Submission Receipt",
+        author="Banking Career Saathi",
     )
     styles = getSampleStyleSheet()
     styles.add(ParagraphStyle(name="ReceiptBrand", parent=styles["Title"], fontName="Helvetica-Bold", fontSize=22, leading=26, textColor=navy, alignment=TA_LEFT, spaceAfter=2))
@@ -62,7 +62,7 @@ def receipt(request, application_id):
         return html.escape(str(value or "Not provided")).replace("\n", "<br/>")
 
     header = Table([[
-        [Paragraph("FormSaathi", styles["ReceiptBrand"]), Paragraph("INDEPENDENT CAREER SUPPORT · SUBMISSION RECEIPT", styles["ReceiptKicker"])],
+        [Paragraph("Banking Career Saathi", styles["ReceiptBrand"]), Paragraph("INDEPENDENT CAREER SUPPORT · SUBMISSION RECEIPT", styles["ReceiptKicker"])],
         Paragraph("<b>RECORD STATUS</b><br/><font color='#26745f'>RECEIVED</font>", styles["ReceiptCell"]),
     ]], colWidths=[116 * mm, 45 * mm])
     header.setStyle(TableStyle([
@@ -118,10 +118,10 @@ def receipt(request, application_id):
     story.append(KeepTogether([
         Paragraph("Important information & recruitment safety", styles["ReceiptHeading"]),
         Paragraph(
-            "This document confirms only that the above profile information was submitted to FormSaathi. "
+            "This document confirms only that the above profile information was submitted to Banking Career Saathi. "
             "It is not a job application submitted to HDFC Bank or another employer, and it is not an interview call, "
-            "employment offer, selection confirmation or job guarantee. FormSaathi is independent and is not affiliated "
-            "with HDFC Bank or any employer. HDFC Bank states that it does not charge candidates at any stage of its "
+            "employment offer, selection confirmation or job guarantee. Banking Career Saathi is independent and is not affiliated "
+            with HDFC Bank or any employer. The ₹500 fee, if selected, is only for the independent Resume Review + Interview Preparation service and is not a recruitment fee. HDFC Bank states that it does not charge candidates at any stage of its 
             "recruitment or hiring process. Do not pay anyone for a job, interview or selection. Verify vacancies only "
             "through the employer's official careers website. Never share OTP, password, UPI PIN, ATM PIN or bank details.",
             styles["ReceiptNote"],
@@ -136,12 +136,12 @@ def receipt(request, application_id):
         canvas.line(19 * mm, 13 * mm, A4[0] - 19 * mm, 13 * mm)
         canvas.setFont("Helvetica", 7)
         canvas.setFillColor(muted)
-        canvas.drawString(19 * mm, 8 * mm, "FormSaathi · Independent career support")
+        canvas.drawString(19 * mm, 8 * mm, "Banking Career Saathi · Independent career support")
         canvas.drawRightString(A4[0] - 19 * mm, 8 * mm, "Page %s" % doc.page)
         canvas.restoreState()
 
     document.build(story, onFirstPage=page_footer, onLaterPages=page_footer)
     response = HttpResponse(buffer.getvalue(), content_type="application/pdf")
-    response["Content-Disposition"] = 'attachment; filename="FormSaathi-Profile-Receipt-%s.pdf"' % application.application_id
+    response["Content-Disposition"] = 'attachment; filename="Banking Career Saathi-Profile-Receipt-%s.pdf"' % application.application_id
     response["X-Content-Type-Options"] = "nosniff"
     return response
